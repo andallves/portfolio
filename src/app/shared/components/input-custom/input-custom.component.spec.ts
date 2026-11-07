@@ -13,6 +13,9 @@ describe('InputCustomComponent', () => {
 
     fixture = TestBed.createComponent(InputCustomComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('type', 'text');
+    fixture.componentRef.setInput('title', 'Nome');
+    fixture.componentRef.setInput('placeholder', 'Digite seu nome');
     fixture.detectChanges();
   });
 
