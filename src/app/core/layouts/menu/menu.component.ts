@@ -12,14 +12,14 @@ import { LogoComponent } from '@core/layouts/logo/logo.component';
 import { SocialMediaComponent } from '@shared/components/social-media/social-media.component';
 import { NavbarScrollDirective } from '@core/directives/navbar-scroll.directive';
 import { IMenuItem, menuItemsData } from '@core/data/menu';
-import { isPlatformBrowser, NgForOf } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { fromEvent, Subject } from 'rxjs';
 import { debounceTime, takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-menu',
   standalone: true,
-  imports: [LogoComponent, SocialMediaComponent, NgForOf],
+  imports: [LogoComponent, SocialMediaComponent],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
   host: { role: 'navigation' },
