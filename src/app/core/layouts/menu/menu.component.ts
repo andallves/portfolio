@@ -268,9 +268,7 @@ export class MenuComponent implements OnDestroy {
     try {
       const rectTop = target.getBoundingClientRect().top;
       const currentScroll =
-        (win as any).scrollY ??
-        win.pageYOffset ??
-        document.documentElement.scrollTop;
+        win.scrollY ?? win.pageYOffset ?? document.documentElement.scrollTop;
       let targetY = Math.round(currentScroll + rectTop - offset);
       if (targetY < 0) targetY = 0;
       try {

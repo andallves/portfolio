@@ -8,7 +8,6 @@ import {
   QueryList,
   ViewChildren,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import { HomeComponent } from 'src/app/features/home/home.component';
 import { AboutMeComponent } from 'src/app/features/about-me/about-me.component';
 import { ProjectsComponent } from 'src/app/features/projects/projects.component';
@@ -24,7 +23,6 @@ import { isPlatformBrowser } from '@angular/common';
   standalone: true,
   imports: [
     HomeComponent,
-    MatIconModule,
     AboutMeComponent,
     ProjectsComponent,
     SkillsComponent,
@@ -47,17 +45,16 @@ export class AppComponent implements AfterViewInit {
     private readonly cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) private readonly platformId: object
   ) {
-    this.isBrowser = isPlatformBrowser(this.platformId); // <-- Inicialize aqui
+    this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   ngAfterViewInit() {
     this.cdr.detectChanges();
 
-    if (this.isBrowser) {
-      // Isso forçará a página a ir para o topo absoluto após o carregamento
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-      }, 1); // Um pequeno delay para o navegador se assentar
+    // Volta ao topo apenas quando não há âncora na URL, para não anular
+    // links diretos como /#contact.
+    if (this.isBrowser && !window.location.hash) {
+      setTimeout(() => window.scrollTo(0, 0), 1);
     }
   }
 }

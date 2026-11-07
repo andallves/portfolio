@@ -1,9 +1,12 @@
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
 import { ErrorMessageHelper } from './error-message.helper';
 
 describe(ErrorMessageHelper.name, () => {
-  function makeControl(errors: any, touched = true): AbstractControl {
-    return ({ errors, touched } as unknown) as AbstractControl;
+  function makeControl(
+    errors: ValidationErrors | null,
+    touched = true
+  ): AbstractControl {
+    return { errors, touched } as unknown as AbstractControl;
   }
 
   it('should return empty array when control is null', () => {
@@ -27,7 +30,7 @@ describe(ErrorMessageHelper.name, () => {
     const control = makeControl({ required: true }, true);
     const res = ErrorMessageHelper.getErrorMessages(control, 'name');
     expect(res.length).toBe(1);
-    expect(res[0]).toContain("O campo");
+    expect(res[0]).toContain('O campo');
     expect(res[0]).toContain("'Nome'");
   });
 
@@ -77,17 +80,24 @@ describe(ErrorMessageHelper.name, () => {
 
   it('should use custom labels when provided', () => {
     const control = makeControl({ required: true }, true);
-    const res = ErrorMessageHelper.getErrorMessages(control, 'name', { name: 'Nome Completo' });
+    const res = ErrorMessageHelper.getErrorMessages(control, 'name', {
+      name: 'Nome Completo',
+    });
     expect(res.length).toBe(1);
     expect(res[0]).toContain("'Nome Completo'");
   });
 
   it('should return multiple messages when multiple errors exist', () => {
-    const control = makeControl({ required: true, minlength: { requiredLength: 2 }, pattern: true }, true);
+    const control = makeControl(
+      { required: true, minlength: { requiredLength: 2 }, pattern: true },
+      true
+    );
     const res = ErrorMessageHelper.getErrorMessages(control, 'email');
     // Ensure all error types are reported
     expect(res.some(m => m.includes('é obrigatório'))).toBe(true);
-    expect(res.some(m => m.includes('deve ter no mínimo 2 caracteres'))).toBe(true);
+    expect(res.some(m => m.includes('deve ter no mínimo 2 caracteres'))).toBe(
+      true
+    );
     expect(res.some(m => m.includes('está em um formato inválido'))).toBe(true);
     expect(res.length).toBe(3);
   });

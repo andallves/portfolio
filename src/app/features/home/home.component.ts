@@ -25,7 +25,7 @@ export class HomeComponent {
   protected downloadIcon: Icon = downloadIcon;
 
   protected avatarImage: Image = {
-    path: './assets/img/avatar.jpg',
+    path: './assets/img/avatar.webp',
     height: '300',
     width: '300',
     altText: 'avatar',

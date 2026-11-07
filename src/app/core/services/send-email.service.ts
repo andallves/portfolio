@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
 import { environment } from 'src/environments/environment';
-import { EmailParams } from '@shared/intefaces/contact.inteface';
+import { EmailParams } from '@shared/interfaces/contact.interface';
 
 @Injectable({
   providedIn: 'root',

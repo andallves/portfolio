@@ -15,7 +15,6 @@ import { ProjectModalComponent } from 'src/app/features/projects/components/proj
     CustomTextComponent,
     CarouselItemDirective,
   ],
-  providers: [CarouselItemDirective],
   templateUrl: './project-card.component.html',
   styleUrl: './project-card.component.scss',
 })

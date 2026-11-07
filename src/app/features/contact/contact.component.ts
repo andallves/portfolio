@@ -8,7 +8,6 @@ import { SocialMediaComponent } from '@shared/components/social-media/social-med
 import { ButtonSecondaryComponent } from '@shared/components/button-secondary/button-secondary.component';
 import { ScrollClassDirective } from '@core/directives/scroll-class.directive';
 import { InputCustomComponent } from '@shared/components/input-custom/input-custom.component';
-import { PaginatorModule } from 'primeng/paginator';
 import {
   AbstractControl,
   FormBuilder,
@@ -17,7 +16,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { ErrorMessageHelper } from '@shared/validators/error-message-helper/error-message.helper';
-import { ContactForm, EmailParams } from '@shared/intefaces/contact.inteface';
+import { ContactForm, EmailParams } from '@shared/interfaces/contact.interface';
 import { SendEmailService } from '@core/services/send-email.service';
 import Swal from 'sweetalert2';
 import { isValidInput } from '@shared/validators/is-valid-input.validator';
@@ -34,7 +33,6 @@ import { ButtonSubmitComponent } from '@shared/components/form/components/button
     ButtonSecondaryComponent,
     ScrollClassDirective,
     InputCustomComponent,
-    PaginatorModule,
     ReactiveFormsModule,
     ButtonSubmitComponent,
   ],

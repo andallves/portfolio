@@ -7,6 +7,9 @@ import {
   Renderer2,
 } from '@angular/core';
 
+const getWindow = (): Window | null =>
+  typeof window === 'undefined' ? null : window;
+
 @Directive({
   selector: '[appScrollClass]',
   standalone: true,
@@ -16,8 +19,8 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
   @Input('appScrollClassDelay') delay = 120;
 
   private observer?: IntersectionObserver;
-  private removeTimeout?: number | null = null;
-  private fallbackRafId?: number | null = null;
+  private removeTimeout: ReturnType<typeof setTimeout> | null = null;
+  private fallbackRafId: number | null = null;
   private lastIsVisible = false;
 
   constructor(
@@ -26,10 +29,10 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
   ) {}
 
   ngAfterViewInit(): void {
-    const win = (globalThis as any).window;
-    const hasWindow = typeof win !== 'undefined' && win !== null;
+    const win = getWindow();
+    if (!win) return;
 
-    if (hasWindow && 'IntersectionObserver' in win) {
+    if ('IntersectionObserver' in win) {
       this.observer = new IntersectionObserver(
         entries => entries.forEach(entry => this.handleEntry(entry)),
         {
@@ -38,17 +41,15 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
         }
       );
       this.observer.observe(this.elementRef.nativeElement);
-    } else if (hasWindow && typeof win.requestAnimationFrame === 'function') {
+    } else {
       const check = () => {
         this.checkBounding();
         this.fallbackRafId = win.requestAnimationFrame(check);
       };
       this.fallbackRafId = win.requestAnimationFrame(check);
-    } else {
-      return;
     }
 
-    if (hasWindow) this.checkBounding();
+    this.checkBounding();
   }
 
   private handleEntry(entry: IntersectionObserverEntry) {
@@ -61,18 +62,21 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
     }
   }
 
-  // Fallback path: calcula manualmente se o elemento está visível
-  private checkBounding() {
-    const win = (globalThis as any).window;
-    if (typeof win !== 'undefined' || win == null) return;
+  private isOutOfViewport(): boolean {
+    const win = getWindow();
+    if (!win) return false;
 
     const rect = this.elementRef.nativeElement.getBoundingClientRect();
     const viewportHeight =
-      window.innerHeight || document?.documentElement.clientHeight || 0;
-    const fullyOutTop = rect.bottom <= 0;
-    const fullyOutBottom = rect.top >= viewportHeight;
+      win.innerHeight || win.document.documentElement.clientHeight || 0;
+    return rect.bottom <= 0 || rect.top >= viewportHeight;
+  }
 
-    if (fullyOutTop || fullyOutBottom) {
+  // Fallback path: calcula manualmente se o elemento está visível
+  private checkBounding() {
+    if (!getWindow()) return;
+
+    if (this.isOutOfViewport()) {
       this.scheduleRemove();
       this.lastIsVisible = false;
     } else {
@@ -92,25 +96,13 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
   private scheduleRemove() {
     if (this.removeTimeout != null) return; // já agendado
 
-    this.removeTimeout = (globalThis as any).setTimeout(() => {
-      const win = (globalThis as any).window;
-      const viewportHeight = win
-        ? win.innerHeight || document?.documentElement.clientHeight || 0
-        : 0;
-      const rect = this.elementRef.nativeElement.getBoundingClientRect();
-      const outTop = rect.bottom <= 0;
-      const outBottom = rect.top >= viewportHeight;
-
-      if (outTop || outBottom) {
+    this.removeTimeout = setTimeout(() => {
+      if (this.isOutOfViewport()) {
         this.renderer.removeClass(this.elementRef.nativeElement, 'show');
         this.renderer.addClass(this.elementRef.nativeElement, 'hidden');
       }
-
-      if (this.removeTimeout != null) {
-        (globalThis as any).clearTimeout(this.removeTimeout);
-      }
       this.removeTimeout = null;
-    }, this.delay) as unknown as number;
+    }, this.delay);
   }
 
   private cancelRemove() {
@@ -121,16 +113,11 @@ export class ScrollClassDirective implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.observer) {
-      this.observer.disconnect();
-      this.observer = undefined;
-    }
-    const win = (globalThis as any).window;
-    if (
-      this.fallbackRafId != null &&
-      win &&
-      typeof win.cancelAnimationFrame === 'function'
-    ) {
+    this.observer?.disconnect();
+    this.observer = undefined;
+
+    const win = getWindow();
+    if (this.fallbackRafId != null && win) {
       win.cancelAnimationFrame(this.fallbackRafId);
       this.fallbackRafId = null;
     }
