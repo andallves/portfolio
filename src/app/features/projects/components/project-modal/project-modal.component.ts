@@ -1,12 +1,8 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgClass, NgOptimizedImage } from '@angular/common';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { LucideAngularModule, X } from 'lucide-angular';
 import { CardProject } from '@core/models/entities/card-project';
-import { MatIconModule } from '@angular/material/icon';
 import { ButtonDefaultComponent } from '@shared/components/button-default/button-default.component';
 import { CustomTextComponent } from '@shared/components/custom-text/custom-text.component';
 import { DividerComponent } from '@shared/components/divider/divider.component';
@@ -17,7 +13,7 @@ import { DividerComponent } from '@shared/components/divider/divider.component';
   imports: [
     NgOptimizedImage,
     MatDialogModule,
-    MatIconModule,
+    LucideAngularModule,
     ButtonDefaultComponent,
     CustomTextComponent,
     DividerComponent,
@@ -27,8 +23,6 @@ import { DividerComponent } from '@shared/components/divider/divider.component';
   styleUrl: './project-modal.component.scss',
 })
 export class ProjectModalComponent {
-  constructor(
-    @Inject(MAT_DIALOG_DATA) public data: CardProject,
-    private readonly dialogRef: MatDialogRef<ProjectModalComponent>
-  ) {}
+  readonly data = inject<CardProject>(MAT_DIALOG_DATA);
+  protected readonly closeIcon = X;
 }

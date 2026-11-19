@@ -1,26 +1,24 @@
 import {
   Component,
   computed,
-  ElementRef,
   forwardRef,
-  HostListener,
   inject,
   input,
-  output,
+  signal,
 } from '@angular/core';
-import {
-  FormsModule,
-  NG_VALUE_ACCESSOR,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IdGeneratorService } from '@shared/components/utils/id-generator.service';
 
 export type InputType = 'text' | 'number' | 'email' | 'password';
 
+// Emojis, modificadores de tom de pele e os caracteres invisíveis que os
+// compõem (variation selector e ZWJ)
+const EMOJI_REGEX =
+  /[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Variation_Selector}\p{Join_Control}]/gu;
+
 @Component({
   selector: 'app-input-custom',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -32,78 +30,54 @@ export type InputType = 'text' | 'number' | 'email' | 'password';
   styleUrl: './input-custom.component.scss',
   host: {
     class: 'fieldset',
-    role: 'fieldset',
   },
 })
-export class InputCustomComponent {
-  readonly #geradorIdUnico = inject(IdGeneratorService);
+export class InputCustomComponent implements ControlValueAccessor {
+  readonly #idGenerator = inject(IdGeneratorService);
 
-  inputId = computed(() => this.#geradorIdUnico.gerarId(this.label()));
-  public labelSignal = computed(() => this.label());
-  label = input<string>('');
-  type = input.required<InputType>();
-  title = input.required<string>();
-  hasError = input<boolean>(false);
-  placeholder = input.required<string>();
-  errorMessages = input<string[] | null>(null);
-  isDisableSignal = computed(() => this.isDisable());
-  isDisable = input<boolean>(false);
-  isTextarea = input<boolean>(false);
-  readonly = input<boolean>(false);
-  variant = input<string>('');
-  mask = input<string>('');
-  showX = input<boolean>(false);
-  showMandatory = input<boolean>(false);
-  icon = input<boolean>(false);
-  fixedSize = input<boolean>(false);
-  valueChange = output<string>();
+  readonly label = input<string>('');
+  readonly type = input.required<InputType>();
+  readonly title = input.required<string>();
+  readonly placeholder = input.required<string>();
+  readonly errorMessages = input<string[] | null>(null);
+  readonly isDisable = input<boolean>(false);
+  readonly isTextarea = input<boolean>(false);
+  readonly readonly = input<boolean>(false);
+  readonly required = input<boolean>(true);
+
+  readonly inputId = computed(() => this.#idGenerator.gerarId(this.label()));
+  readonly hasErrors = computed(() => !!this.errorMessages()?.length);
+  readonly errorIds = computed(() =>
+    (this.errorMessages() ?? [])
+      .map((_, index) => `${this.inputId()}-error-${index}`)
+      .join(' ')
+  );
+
+  /** Estado de desabilitado vindo do FormControl (via setDisabledState). */
+  private readonly disabledByForm = signal(false);
+  readonly disabled = computed(() => this.isDisable() || this.disabledByForm());
 
   value = '';
-  focus = false;
 
-  constructor(private readonly elementRef: ElementRef) {}
+  private onChange: (value: string) => void = () => {};
+  private onTouched: () => void = () => {};
 
-  @HostListener('document:click', ['$event'])
-  onFocus(event: MouseEvent) {
-    const clickedInside = this.elementRef.nativeElement.contains(event.target);
-    if (clickedInside) {
-      if (!this.focus) {
-        this.focus = true;
-      }
-    } else {
-      this.focus = false;
-    }
-  }
+  onInputChange(event: Event): void {
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const sanitized = target.value.replaceAll(EMOJI_REGEX, '');
+    if (sanitized !== target.value) target.value = sanitized;
 
-  onInputChange(event: Event) {
-    let inputValue = (event.target as HTMLInputElement)?.value;
-    const emojiRegex =
-      /([\u2700-\u27BF]|[\uE000-\uF8FF]|[\uD83C-\uDFFF]|[\u2600-\u26FF]|[\uD83D-\uDC00-\uDFFF])/g;
-    inputValue = inputValue.replaceAll(emojiRegex, '');
-    (event.target as HTMLInputElement).value = inputValue;
-    this.value = inputValue;
+    this.value = sanitized;
     this.onChange(this.value);
     this.onTouched();
-    this.valueChange.emit(this.value);
   }
 
-  onInputBlur() {
-    this.focus = false;
-  }
-
-  clearInput(event: Event) {
-    event.stopPropagation();
-    this.value = '';
-    this.onChange(this.value);
+  onInputBlur(): void {
     this.onTouched();
-    this.valueChange.emit(this.value);
   }
 
-  onChange: (value: string) => void = () => {};
-  onTouched: () => void = () => {};
-
-  writeValue(value: string): void {
-    this.value = value;
+  writeValue(value: string | null): void {
+    this.value = value ?? '';
   }
 
   registerOnChange(fn: (value: string) => void): void {
@@ -112,5 +86,9 @@ export class InputCustomComponent {
 
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabledByForm.set(isDisabled);
   }
 }

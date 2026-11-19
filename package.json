@@ -9,8 +9,10 @@
     "build:production": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "serve:ssr:portfolio": "node dist/portfolio/server/server.mjs",
-    "lint": "ng lint --fix"
+    "lint": "ng lint",
+    "lint:fix": "ng lint --fix"
   },
   "private": true,
   "dependencies": {
@@ -26,8 +28,8 @@
     "@angular/platform-server": "^18.2.9",
     "@angular/router": "^18.2.9",
     "@angular/ssr": "^18.2.10",
+    "@emailjs/browser": "^4.4.1",
     "animate.css": "^4.1.1",
-    "emailjs-com": "^3.2.0",
     "express": "^4.21.1",
     "lucide-angular": "^0.561.0",
     "rxjs": "~7.8.0",

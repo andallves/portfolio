@@ -1,14 +1,5 @@
-import {
-  AfterViewInit,
-  Component,
-  ElementRef,
-  Input,
-  QueryList,
-  ViewChildren,
-} from '@angular/core';
-
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, Input } from '@angular/core';
+import { ChevronLeft, ChevronRight, LucideAngularModule } from 'lucide-angular';
 import { CardProject } from '@core/models/entities/card-project';
 import { ProjectCardComponent } from 'src/app/features/projects/components/project-card/project-card.component';
 import { ScrollClassDirective } from '@core/directives/scroll-class.directive';
@@ -16,42 +7,41 @@ import { ScrollClassDirective } from '@core/directives/scroll-class.directive';
 @Component({
   selector: 'app-carousel',
   standalone: true,
-  imports: [
-    ProjectCardComponent,
-    MatIconModule,
-    MatButtonModule,
-    ScrollClassDirective,
-  ],
+  imports: [ProjectCardComponent, LucideAngularModule, ScrollClassDirective],
   templateUrl: './carousel.component.html',
   styleUrl: './carousel.component.scss',
 })
-export class CarouselComponent implements AfterViewInit {
-  @ViewChildren('cardProject') cardProjectDiv!: QueryList<ElementRef>;
-  @Input() cardProject!: Array<CardProject>;
+export class CarouselComponent {
+  protected readonly nextIcon = ChevronRight;
+  protected readonly prevIcon = ChevronLeft;
   protected cardActive = 0;
+  private projects: CardProject[] = [];
 
-  constructor() {}
-
-  ngAfterViewInit(): void {
-    this.getArrayLength();
+  // Sempre que a lista muda (ex.: filtro aplicado), volta para o primeiro card,
+  // evitando que o índice ativo aponte para um card inexistente.
+  @Input({ required: true })
+  set cardProject(value: CardProject[] | null | undefined) {
+    this.projects = value ?? [];
+    this.cardActive = 0;
   }
 
-  getArrayLength(): number {
-    if (this.cardProjectDiv.toArray().length === 0) return -1;
-    return this.cardProjectDiv.toArray().length;
+  get cardProject(): CardProject[] {
+    return this.projects;
   }
 
-  nextCard() {
-    if (this.getArrayLength() === -1) return;
-    if (this.cardActive < this.getArrayLength() - 1) {
-      this.cardActive += 1;
-    }
+  get hasNext(): boolean {
+    return this.cardActive < this.projects.length - 1;
   }
 
-  prevCard() {
-    if (this.getArrayLength() === -1) return;
-    if (this.cardActive > 0) {
-      this.cardActive -= 1;
-    }
+  get hasPrev(): boolean {
+    return this.cardActive > 0;
+  }
+
+  nextCard(): void {
+    if (this.hasNext) this.cardActive += 1;
+  }
+
+  prevCard(): void {
+    if (this.hasPrev) this.cardActive -= 1;
   }
 }

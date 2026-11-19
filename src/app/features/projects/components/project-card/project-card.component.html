@@ -16,7 +16,7 @@
     <div class="stack-buttons">
       @for (
         technology of cardProject.technologies | slice: 0 : 3;
-        track $index
+        track technology.text
       ) {
         <app-custom-text
           [text]="technology.text"

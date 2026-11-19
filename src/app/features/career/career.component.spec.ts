@@ -3,7 +3,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { CareerComponent } from 'src/app/features/career/career.component';
 
-describe('CarrerComponent', () => {
+describe('CareerComponent', () => {
   let component: CareerComponent;
   let fixture: ComponentFixture<CareerComponent>;
 

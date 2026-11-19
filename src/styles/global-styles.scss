@@ -1,13 +1,4 @@
-@use '@angular/material' as mat;
 @import "variables";
-
-:root {
-  @include mat.progress-spinner-overrides((
-    active-indicator-color: $primaryColor,
-    active-indicator-width: 2rem,
-    size: 2rem,
-  ));
-}
 
 * {
   margin: 0;
@@ -50,3 +41,26 @@ h1, h2, h3, span, p, a {
   border: 0 !important;
 }
 
+
+// Foco visível apenas para navegação por teclado (o reset acima remove o
+// outline padrão de todos os elementos).
+:focus-visible {
+  outline: 2px solid $primaryColor;
+  outline-offset: 3px;
+}
+
+// Respeita a preferência do sistema por menos movimento.
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

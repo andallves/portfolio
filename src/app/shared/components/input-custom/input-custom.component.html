@@ -5,17 +5,17 @@
       [id]="inputId()"
       [name]="inputId()"
       [title]="title()"
-      [disabled]="isDisableSignal()"
+      [disabled]="disabled()"
       [readOnly]="readonly()"
+      [required]="required()"
       [value]="value"
       [placeholder]="placeholder()"
       (input)="onInputChange($event)"
       (blur)="onInputBlur()"
       autocomplete="off"
-      required
-      aria-required="true"
-      aria-describedby="messageRequiredError messageMinLengthError"
-      [attr.aria-invalid]="isDisableSignal()"></textarea>
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="hasErrors()"
+      [attr.aria-describedby]="hasErrors() ? errorIds() : null"></textarea>
   } @else {
     <input
       class="fieldset__input"
@@ -24,27 +24,26 @@
       [name]="inputId()"
       [title]="title()"
       [placeholder]="placeholder()"
-      [disabled]="isDisableSignal()"
+      [disabled]="disabled()"
       [readOnly]="readonly()"
+      [required]="required()"
       [value]="value"
       (input)="onInputChange($event)"
       (blur)="onInputBlur()"
       autocomplete="off"
-      required
-      aria-required="true"
-      aria-describedby="fullnameRequiredError fullnameMinLengthError"
-      [attr.aria-invalid]="isDisableSignal()" />
+      [attr.aria-required]="required()"
+      [attr.aria-invalid]="hasErrors()"
+      [attr.aria-describedby]="hasErrors() ? errorIds() : null" />
   }
 
-  <label [for]="inputId()" class="fieldset__label"> {{ labelSignal() }} </label>
+  <label [for]="inputId()" class="fieldset__label">{{ label() }}</label>
 
-  @if (errorMessages()?.length) {
-    <ul class="fieldset__errors">
+  @if (hasErrors()) {
+    <ul class="fieldset__errors" aria-live="polite">
       @for (msg of errorMessages(); track $index) {
         <li
           class="fieldset__errors--message"
-          [id]="inputId + '-error-' + $index">
-          <i class="bi bi-x-circle-fill"></i>
+          [id]="inputId() + '-error-' + $index">
           <p [innerHTML]="msg"></p>
         </li>
       }

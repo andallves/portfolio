@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { CardProject } from '@core/models/entities/card-project';
+import { CardProject, Stack } from '@core/models/entities/card-project';
 import { projects } from '@core/data/projects-info';
-import { map, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -13,14 +13,13 @@ export class ProjectService {
     return this.projects$;
   }
 
-  filteredProjects(filterStack: string): Observable<CardProject[]> {
-    return this.projects$.pipe(
-      map(list =>
-        list.filter(
-          project =>
-            project.stack === filterStack || project.stack === 'fullstack'
-        )
-      )
+  /**
+   * Filtra os projetos pela stack. Projetos fullstack aparecem tanto no
+   * filtro de frontend quanto no de backend.
+   */
+  filterByStack(list: CardProject[], stack: Stack): CardProject[] {
+    return list.filter(
+      project => project.stack === stack || project.stack === Stack.fullstack
     );
   }
 }

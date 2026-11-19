@@ -10,8 +10,6 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 })
 export class FormComponent {
   readonly formGroup = input.required<FormGroup>();
-  readonly isLoading = input(false);
-  readonly submit = input<() => void>();
   readonly submitBtn = output<Event>();
 
   onSubmit(event: Event) {

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 import { environment } from 'src/environments/environment';
 import { EmailParams } from '@shared/interfaces/contact.interface';
 
@@ -11,10 +11,6 @@ export class SendEmailService {
   private readonly templateID = environment.emailTemplateID;
   private readonly publicKey = environment.emailPublicKey;
 
-  constructor() {
-    emailjs.init(this.publicKey);
-  }
-
   sendEmail(form: EmailParams): Promise<EmailJSResponseStatus> {
     const templateParams = {
       title: form.title,
@@ -25,6 +21,10 @@ export class SendEmailService {
       email: form.email,
     };
 
-    return emailjs.send(this.serviceID, this.templateID, templateParams);
+    // A chave pública é passada por envio, evitando inicializar o SDK
+    // durante o SSR (onde ele nunca é usado).
+    return emailjs.send(this.serviceID, this.templateID, templateParams, {
+      publicKey: this.publicKey,
+    });
   }
 }

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Icon } from '@core/models/entities/icon';
 import { Image } from '@core/models/entities/image';
 import { SocialMediaComponent } from '@shared/components/social-media/social-media.component';
@@ -10,12 +9,7 @@ import { ScrollClassDirective } from '@core/directives/scroll-class.directive';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    SocialMediaComponent,
-    ImageComponent,
-    ScrollClassDirective,
-  ],
+  imports: [SocialMediaComponent, ImageComponent, ScrollClassDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

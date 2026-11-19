@@ -19,7 +19,7 @@
     </div>
     <div class="home__stack-wrapper">
       <ul class="home__stack-list hidden" appScrollClass>
-        @for (item of coreTechnologies; track $index) {
+        @for (item of coreTechnologies; track item) {
           <li class="home__stack-item" [title]="item">{{ item }}</li>
         }
       </ul>
