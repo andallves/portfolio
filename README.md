@@ -7,7 +7,7 @@ Built using:
 
 - Front-end framework: Angular
 - CSS framework: SCSS
-- CSS animations library: Animate.css
+- Animations: CSS (keyframes, transitions and scroll-driven animations)
 
 <div style="display: inline_block; margin: 0 auto; padding: 120em 20em">
   <img align="center" alt="And-HTML" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" />
@@ -35,6 +35,26 @@ First, run the development server:
     # or
     bun dev
 
+
+## Requirements
+
+- Node.js 26 (LTS) or newer, or 24.15+ / 22.22.3+
+- Angular CLI 22
+
+## SSR in production
+
+The Node server only answers to hostnames on the allowed list (SSRF protection).
+`localhost` is already configured in `angular.json`. In production, provide the site domain:
+
+    NG_ALLOWED_HOSTS=yourdomain.com npm run serve:ssr:portfolio
+
+## Tests
+
+    npm test          # Karma in watch mode
+    npm run test:ci   # single run, headless, with coverage
+
+The build fails if coverage drops below 90% (statements, branches, functions and lines).
+The report is written to `coverage/portfolio/index.html`.
 
 ## Author
 Andre Alves Pereira

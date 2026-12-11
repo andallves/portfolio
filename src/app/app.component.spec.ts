@@ -1,31 +1,28 @@
 import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+import { ActiveSectionService } from '@core/services/active-section.service';
+import { AppComponent, SECTION_IDS } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
-    }).compileComponents();
-  });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'portfolio' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('portfolio');
-  });
-
-  it('should render title', () => {
+  it('monta a página com todas as seções, na ordem do menu', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Hello, portfolio'
+    const element = fixture.nativeElement as HTMLElement;
+    const ids = [...element.querySelectorAll('main > [id]')].map(el => el.id);
+
+    expect(ids).toEqual(SECTION_IDS);
+    expect(element.querySelector('app-header')).not.toBeNull();
+    expect(element.querySelector('app-footer')).not.toBeNull();
+    expect(element.querySelector('app-back-to-top')).not.toBeNull();
+    expect(element.querySelector('.skip-link')?.getAttribute('href')).toBe(
+      '#main'
     );
+  });
+
+  it('acompanha a seção ativa depois de renderizar', () => {
+    const track = spyOn(TestBed.inject(ActiveSectionService), 'track');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    expect(track).toHaveBeenCalledOnceWith(SECTION_IDS);
   });
 });

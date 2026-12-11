@@ -1,63 +1,51 @@
 import {
   AfterViewInit,
-  ChangeDetectorRef,
+  ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  Inject,
-  PLATFORM_ID,
-  QueryList,
-  ViewChildren,
+  inject,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { HomeComponent } from 'src/app/features/home/home.component';
-import { AboutMeComponent } from 'src/app/features/about-me/about-me.component';
-import { ProjectsComponent } from 'src/app/features/projects/projects.component';
-import { SkillsComponent } from 'src/app/features/skills/skills.component';
-import { FooterComponent } from '@core/layouts/footer/footer.component';
-import { CareerComponent } from 'src/app/features/career/career.component';
-import { ContactComponent } from 'src/app/features/contact/contact.component';
-import { MenuComponent } from '@core/layouts/menu/menu.component';
-import { isPlatformBrowser } from '@angular/common';
+import { ActiveSectionService } from '@core/services/active-section.service';
+import { AboutComponent } from '@features/about/about.component';
+import { CareerComponent } from '@features/career/career.component';
+import { ContactComponent } from '@features/contact/contact.component';
+import { HeroComponent } from '@features/hero/hero.component';
+import { ProjectsComponent } from '@features/projects/projects.component';
+import { SkillsComponent } from '@features/skills/skills.component';
+import { TechMarqueeComponent } from '@features/tech-marquee/tech-marquee.component';
+import { BackToTopComponent } from '@layout/back-to-top/back-to-top.component';
+import { FooterComponent } from '@layout/footer/footer.component';
+import { HeaderComponent } from '@layout/header/header.component';
+
+export const SECTION_IDS = [
+  'home',
+  'about',
+  'projects',
+  'skills',
+  'career',
+  'contact',
+];
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [
-    HomeComponent,
-    MatIconModule,
-    AboutMeComponent,
+    HeaderComponent,
+    HeroComponent,
+    TechMarqueeComponent,
+    AboutComponent,
     ProjectsComponent,
     SkillsComponent,
-    FooterComponent,
     CareerComponent,
     ContactComponent,
-    MenuComponent,
+    FooterComponent,
+    BackToTopComponent,
   ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent implements AfterViewInit {
-  title = 'Andre Alves - Portfólio';
+  private readonly activeSection = inject(ActiveSectionService);
 
-  @ViewChildren('sectionRef', { read: ElementRef })
-  sectionsToObserve!: QueryList<ElementRef<HTMLElement>>;
-  isBrowser: boolean;
-
-  constructor(
-    private readonly cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) private readonly platformId: object
-  ) {
-    this.isBrowser = isPlatformBrowser(this.platformId); // <-- Inicialize aqui
-  }
-
-  ngAfterViewInit() {
-    this.cdr.detectChanges();
-
-    if (this.isBrowser) {
-      // Isso forçará a página a ir para o topo absoluto após o carregamento
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-      }, 1); // Um pequeno delay para o navegador se assentar
-    }
+  ngAfterViewInit(): void {
+    this.activeSection.track(SECTION_IDS);
   }
 }
