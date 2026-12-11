@@ -1,4 +1,4 @@
-<section class="section-project" id="projects" #sectionRef>
+<section class="section-project">
   <div class="header">
     <app-heading
       headingTagText="Portfólio"
@@ -11,34 +11,26 @@
         buttonType="button"
         [buttonIcon]="frontendIcon"
         buttonText="Frontend"
-        (buttonClick)="filter('frontend')" />
+        (buttonClick)="filter(Stack.frontend)" />
       <app-button-default
         buttonType="button"
         [buttonIcon]="backendIcon"
         buttonText="Backend"
-        (buttonClick)="filter('backend')" />
+        (buttonClick)="filter(Stack.backend)" />
       <app-button-default
         buttonType="button"
         [buttonIcon]="fullstackIcon"
         buttonText="Fullstack"
-        (buttonClick)="filter('fullstack')" />
+        (buttonClick)="filter(Stack.fullstack)" />
     </div>
   </div>
   <div class="content">
-    @if (isLoading) {
-      <app-loading />
-    } @else {
-      @if (isFilter) {
-        <app-carousel [cardProject]="filteredProjects" />
-      } @else {
-        <app-carousel [cardProject]="projects" />
-      }
-      <div class="button-container">
-        <app-button-secondary
-          buttonText="Ver todos"
-          buttonType="button"
-          (buttonClick)="seeAllProjects()" />
-      </div>
-    }
+    <app-carousel [cardProject]="visibleProjects()" />
+    <div class="button-container">
+      <app-button-secondary
+        buttonText="Ver todos"
+        buttonType="button"
+        (buttonClick)="seeAllProjects()" />
+    </div>
   </div>
 </section>

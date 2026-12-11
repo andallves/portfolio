@@ -1,5 +1,12 @@
-import { Component, input, OnInit } from '@angular/core';
-import { NgClass } from '@angular/common';
+import {
+  Component,
+  inject,
+  input,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+} from '@angular/core';
+import { isPlatformBrowser, NgClass } from '@angular/common';
 import {
   animate,
   keyframes,
@@ -32,38 +39,67 @@ import { ScrollClassDirective } from '@core/directives/scroll-class.directive';
     ]),
   ],
 })
-export class CareerTableComponent implements OnInit {
-  experiences = input.required<Experience[]>();
-  activeExperience: Experience = {} as Experience;
-  activeExperienceId: string = '';
-  tempExperienceId: string | null = null;
+export class CareerTableComponent implements OnInit, OnDestroy {
+  /** Metade da animação de flip: momento em que o card está "de lado". */
+  private static readonly SWAP_DELAY_MS = 300;
 
-  ngOnInit() {
-    if (this.experiences().length) {
-      const firstExperience = this.experiences()[0];
-      this.setActiveExperience(firstExperience.id);
+  experiences = input.required<Experience[]>();
+
+  /** Desativa o flip quando o usuário prefere menos movimento. */
+  protected readonly reduceMotion =
+    isPlatformBrowser(inject(PLATFORM_ID)) &&
+    !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  activeExperience: Experience = {} as Experience;
+  activeExperienceId = '';
+  private pendingExperienceId: string | null = null;
+  private swapTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  ngOnInit(): void {
+    // Exibe a primeira experiência imediatamente (sem depender da animação),
+    // garantindo conteúdo também no HTML pré-renderizado.
+    const [firstExperience] = this.experiences();
+    if (firstExperience) {
+      this.activeExperience = firstExperience;
+      this.activeExperienceId = firstExperience.id;
     }
   }
 
-  setActiveExperience(id: string) {
+  ngOnDestroy(): void {
+    this.clearSwapTimeout();
+  }
+
+  setActiveExperience(id: string): void {
     if (id === this.activeExperienceId) return;
 
-    this.tempExperienceId = id;
+    this.pendingExperienceId = id;
     this.activeExperienceId = id;
   }
 
-  onFlipStart() {
-    if (!this.tempExperienceId) return;
+  onFlipStart(): void {
+    const id = this.pendingExperienceId;
+    if (!id) return;
 
-    setTimeout(() => {
-      const newExp = this.experiences().find(
-        e => e.id === this.tempExperienceId
-      );
-      if (newExp) this.activeExperience = newExp;
-    }, 300);
+    // Troca o conteúdo no meio do flip, quando o card não está visível.
+    this.clearSwapTimeout();
+    this.swapTimeout = setTimeout(
+      () => {
+        const next = this.experiences().find(e => e.id === id);
+        if (next) this.activeExperience = next;
+        this.swapTimeout = null;
+      },
+      this.reduceMotion ? 0 : CareerTableComponent.SWAP_DELAY_MS
+    );
   }
 
-  onFlipDone() {
-    this.tempExperienceId = null;
+  onFlipDone(): void {
+    this.pendingExperienceId = null;
+  }
+
+  private clearSwapTimeout(): void {
+    if (this.swapTimeout !== null) {
+      clearTimeout(this.swapTimeout);
+      this.swapTimeout = null;
+    }
   }
 }

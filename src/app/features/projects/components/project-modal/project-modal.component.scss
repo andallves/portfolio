@@ -40,7 +40,7 @@
 
           h1 {
             font-size: 2.5rem;
-            font-family: var(--font-family);
+            font-family: var(--font-primary);
             font-weight: 700;
             color: var(--color-dark-text);
 
@@ -53,17 +53,26 @@
             background: transparent;
             cursor: pointer;
 
-            > mat-icon {
+            > .close-icon {
               width: 4rem;
               display: flex;
               align-items: center;
               justify-content: center;
-              font-size: 2.8rem;
               margin-right: 1rem;
+              color: var(--color-dark-text);
+
+              ::ng-deep svg {
+                width: 2.8rem;
+                height: 2.8rem;
+              }
 
               @media screen and (min-width: 768px) {
                 margin-right: 0;
-                font-size: 3.4rem;
+
+                ::ng-deep svg {
+                  width: 3.4rem;
+                  height: 3.4rem;
+                }
               }
             }
           }
@@ -112,7 +121,7 @@
           }
           p {
             color: var(--color-dark-text);
-            font-family: var(--font-secondary);
+            font-family: var(--font-primary);
             font-size: var(--font-size-xsmall);
             font-weight: 500;
             text-align: justify;

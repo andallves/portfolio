@@ -18,7 +18,7 @@
           type="text"
           class="form__fieldset--input"
           label="Nome"
-          title="'Qual seu nome ou da sua empresa?'"
+          title="Qual seu nome ou da sua empresa?"
           placeholder="Seu nome"
           formControlName="fullname"
           [errorMessages]="getErrorMessages('fullname')" />
@@ -26,7 +26,7 @@
         <app-input-custom
           type="email"
           label="Email"
-          title="'Seu melhor email para contato'"
+          title="Seu melhor email para contato"
           formControlName="email"
           placeholder="exemplo@email.com"
           [errorMessages]="getErrorMessages('email')" />
@@ -35,14 +35,14 @@
           [isTextarea]="true"
           type="text"
           label="Mensagem"
-          [title]="'Sobre o que gostaria de falar?'"
+          title="Sobre o que gostaria de falar?"
           formControlName="message"
           placeholder="Olá! Vi seu portfólio e gostaria de falar sobre uma vaga..."
           [errorMessages]="getErrorMessages('message')" />
 
         <app-button-submit
           type="submit"
-          [isLoading]="isLoading"
+          [isLoading]="isLoading()"
           [disabled]="contactForm.invalid">
           Enviar Mensagem
         </app-button-submit>

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SocialMediaComponent } from '@shared/components/social-media/social-media.component';
 
-describe('SocialMidiaComponent', () => {
+describe('SocialMediaComponent', () => {
   let component: SocialMediaComponent;
   let fixture: ComponentFixture<SocialMediaComponent>;
 

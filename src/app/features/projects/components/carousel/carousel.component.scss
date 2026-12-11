@@ -6,7 +6,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  font-family: var(--font-default), sans-serif;
+  font-family: var(--font-primary);
 
   @media screen and (min-width: 768px) {
     width: 80vw;
@@ -45,13 +45,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-default), sans-serif;
+      font-family: var(--font-primary);
       padding: 4rem;
       transition: all 500ms ease-in-out;
 
-      &:hover {
+      &:hover:not(:disabled) {
         background-color: $primaryDarkColor;
         border-radius: 5rem;
+      }
+
+      &:disabled {
+        opacity: 0.3;
+        cursor: default;
       }
 
       @media (min-width: 991px) {
@@ -64,16 +69,21 @@
         right: 0;
       }
 
-      > mat-icon {
+      .carousel-content__icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 5rem;
         color: $primaryColor;
         overflow: visible;
 
-        @media (min-width: 768px) {
-          font-size: 10rem;
+        ::ng-deep svg {
+          width: 5rem;
+          height: 5rem;
+
+          @media (min-width: 768px) {
+            width: 10rem;
+            height: 10rem;
+          }
         }
       }
     }

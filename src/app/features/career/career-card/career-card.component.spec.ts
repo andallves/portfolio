@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CareerCardComponent } from 'src/app/features/career/career-card/career-card.component';
 
-describe('CarrerCardComponent', () => {
+describe('CareerCardComponent', () => {
   let component: CareerCardComponent;
   let fixture: ComponentFixture<CareerCardComponent>;
 

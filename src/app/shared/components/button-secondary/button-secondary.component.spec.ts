@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonSecondaryComponent } from './button-secondary.component';
 
-describe('ButtonSimpleComponent', () => {
+describe('ButtonSecondaryComponent', () => {
   let component: ButtonSecondaryComponent;
   let fixture: ComponentFixture<ButtonSecondaryComponent>;
 

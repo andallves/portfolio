@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ButtonDefaultComponent } from './button-default.component';
 
-describe('DefaultButtonComponent', () => {
+describe('ButtonDefaultComponent', () => {
   let component: ButtonDefaultComponent;
   let fixture: ComponentFixture<ButtonDefaultComponent>;
 

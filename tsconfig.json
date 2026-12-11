@@ -5,7 +5,6 @@
     "baseUrl": "./",
     "paths": {
       "@core*": ["src/app/core*"],
-      "@pages*": ["src/app/pages*"],
       "@shared*": ["src/app/shared*"]
     },
     "outDir": "./dist/out-tsc",
@@ -20,7 +19,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
@@ -28,7 +27,7 @@
     "lib": [
       "ES2022",
       "dom"
-    ],
+    ]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

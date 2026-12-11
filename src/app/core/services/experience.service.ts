@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Experience } from '@core/models/entities/trajectory';
 import { experiencesData } from '@core/data/experiences';
 
@@ -7,11 +7,7 @@ import { experiencesData } from '@core/data/experiences';
   providedIn: 'root',
 })
 export class ExperienceService {
-  private readonly experiences$ = new Observable<Experience[]>(sub => {
-    setTimeout(() => {
-      sub.next(experiencesData);
-    }, 100);
-  });
+  private readonly experiences$: Observable<Experience[]> = of(experiencesData);
 
   get experiences(): Observable<Experience[]> {
     return this.experiences$;

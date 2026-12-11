@@ -3,7 +3,7 @@
 <div class="menu-desktop">
   <app-logo />
   <ul class="menu-desktop__wrapper">
-    @for (item of menuItems; track $index) {
+    @for (item of menuItems; track item.url) {
       <li class="menu-desktop__item">
         <a
           class="menu-desktop__link"

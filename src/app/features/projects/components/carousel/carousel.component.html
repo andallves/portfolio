@@ -1,26 +1,28 @@
 <div class="carousel-container">
   <div class="carousel-content hidden" appScrollClass>
-    @for (cardProject of cardProject; track $index) {
-      <div #cardProject>
+    @for (project of cardProject; track project.id) {
+      <div>
         <app-project-card
           [cardItem]="$index"
           [cardActive]="cardActive"
-          [cardProject]="cardProject" />
+          [cardProject]="project" />
       </div>
     }
     <button
       class="carousel-content__button next"
-      #next
       type="button"
+      aria-label="Próximo projeto"
+      [disabled]="!hasNext"
       (click)="nextCard()">
-      <mat-icon>navigate_next</mat-icon>
+      <lucide-icon class="carousel-content__icon" [img]="nextIcon" />
     </button>
     <button
       class="carousel-content__button prev"
-      #prev
       type="button"
+      aria-label="Projeto anterior"
+      [disabled]="!hasPrev"
       (click)="prevCard()">
-      <mat-icon>chevron_left</mat-icon>
+      <lucide-icon class="carousel-content__icon" [img]="prevIcon" />
     </button>
   </div>
 </div>

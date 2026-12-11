@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { Component, inject, Input } from '@angular/core';
+import { NgOptimizedImage, SlicePipe } from '@angular/common';
 import { CardProject } from '@core/models/entities/card-project';
 import { CustomTextComponent } from '@shared/components/custom-text/custom-text.component';
 import { CarouselItemDirective } from '@core/directives/carousel-item.directive';
@@ -10,21 +10,20 @@ import { ProjectModalComponent } from 'src/app/features/projects/components/proj
   selector: 'app-project-card',
   standalone: true,
   imports: [
-    CommonModule,
+    SlicePipe,
     NgOptimizedImage,
     CustomTextComponent,
     CarouselItemDirective,
   ],
-  providers: [CarouselItemDirective],
   templateUrl: './project-card.component.html',
   styleUrl: './project-card.component.scss',
 })
 export class ProjectCardComponent {
-  @Input() cardProject!: CardProject;
-  @Input() cardItem!: number;
-  @Input() cardActive!: number;
+  @Input({ required: true }) cardProject!: CardProject;
+  @Input() cardItem = 0;
+  @Input() cardActive = 0;
 
-  constructor(private readonly dialog: MatDialog) {}
+  private readonly dialog = inject(MatDialog);
 
   openModalProject(exitAnimationDuration: string) {
     this.dialog.open(ProjectModalComponent, {

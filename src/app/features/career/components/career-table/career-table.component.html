@@ -4,7 +4,7 @@
       class="menu-experiences"
       role="tablist"
       aria-label="Experiências profissionais">
-      @for (exp of experiences(); track $index) {
+      @for (exp of experiences(); track exp.id) {
         <li class="menu-experiencies__item" role="presentation">
           <button
             class="menu-experiencies__item--btn"
@@ -14,7 +14,7 @@
             [attr.aria-selected]="activeExperienceId === exp.id"
             [attr.aria-controls]="'experience-panel-' + exp.id"
             [id]="'tab-' + exp.id"
-            tabindex="{{ activeExperienceId === exp.id ? '0' : '-1' }}"
+            [tabIndex]="activeExperienceId === exp.id ? 0 : -1"
             (click)="setActiveExperience(exp.id)">
             {{ exp.company.split(' - ')[0] }}
           </button>
@@ -29,6 +29,7 @@
       [id]="'experience-panel-' + activeExperienceId"
       [attr.aria-labelledby]="'tab-' + activeExperienceId"
       tabindex="0"
+      [@.disabled]="reduceMotion"
       [@flipAnimation]="activeExperienceId"
       (@flipAnimation.start)="onFlipStart()"
       (@flipAnimation.done)="onFlipDone()">

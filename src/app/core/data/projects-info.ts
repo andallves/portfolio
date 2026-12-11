@@ -1,7 +1,7 @@
 import { CardProject, Stack } from '@core/models/entities/card-project';
 
 export const projects: Array<CardProject> = [
-   {
+  {
     id: 10122025,
     stack: Stack.fullstack,
     title: 'Zenvus',
@@ -19,10 +19,10 @@ export const projects: Array<CardProject> = [
       { text: 'JWT', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/zenvus.png',
-      altText: 'imagem de avatar',
-      width: '1917',
-      height: '921',
+      path: './assets/img/zenvus.webp',
+      altText: 'Tela inicial do Zenvus',
+      width: '1600',
+      height: '769',
     },
   },
   {
@@ -46,10 +46,10 @@ export const projects: Array<CardProject> = [
       { text: 'JWT Authentication', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/sistema-de-avisos.png',
+      path: './assets/img/sistema-de-avisos.webp',
       altText: 'Tela de Login do Sistema de Avisos',
-      width: '1919',
-      height: '928',
+      width: '1600',
+      height: '774',
     },
   },
   {
@@ -71,10 +71,10 @@ export const projects: Array<CardProject> = [
       { text: 'RESTful API', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/intranet.png',
+      path: './assets/img/intranet.webp',
       altText: 'Tela de Login do Intranet do IFCE Maracanaú',
-      width: '1919',
-      height: '928',
+      width: '1600',
+      height: '773',
     },
   },
   {
@@ -92,10 +92,10 @@ export const projects: Array<CardProject> = [
       { text: 'Bootstrap', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/askae.png',
+      path: './assets/img/askae.webp',
       altText: 'Tela da lista de afazeres',
-      width: '1200',
-      height: '675',
+      width: '1600',
+      height: '778',
     },
   },
   {
@@ -112,10 +112,10 @@ export const projects: Array<CardProject> = [
       { text: 'Blazor', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/lockerease.png',
+      path: './assets/img/lockerease.webp',
       altText: 'Tela da inicial do sistema LockerEase',
-      width: '1900',
-      height: '917',
+      width: '1600',
+      height: '772',
     },
   },
   {
@@ -143,10 +143,10 @@ export const projects: Array<CardProject> = [
       { text: 'TypeScript', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/coffee-house.png',
+      path: './assets/img/coffee-house.webp',
       altText: 'Tela inicial do Coffee House',
-      width: '1895',
-      height: '862',
+      width: '1600',
+      height: '728',
     },
   },
   {
@@ -167,10 +167,10 @@ export const projects: Array<CardProject> = [
       { text: 'Axios', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/cubos-movie.png',
+      path: './assets/img/cubos-movie.webp',
       altText: 'Tela da inicial da Cubos Movie',
-      width: '1901',
-      height: '905',
+      width: '1600',
+      height: '762',
     },
   },
   {
@@ -190,10 +190,10 @@ export const projects: Array<CardProject> = [
       { text: 'C#', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/coffee-ai.png',
-      altText: 'imagem de avatar',
-      width: '1907',
-      height: '913',
+      path: './assets/img/coffee-ai.webp',
+      altText: 'Tela inicial do Coffee AI',
+      width: '1600',
+      height: '766',
     },
   },
   {
@@ -212,10 +212,10 @@ export const projects: Array<CardProject> = [
       { text: 'C#', size: 'smallest' },
     ],
     image: {
-      path: './assets/img/superhero-registry.png',
-      altText: 'imagem de avatar',
-      width: '1919',
-      height: '928',
+      path: './assets/img/superhero-registry.webp',
+      altText: 'Tela inicial do SuperHero Registry',
+      width: '1600',
+      height: '774',
     },
   },
 ];

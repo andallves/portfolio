@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EmphaseCardComponent } from './emphase-card.component';
 
-describe('CardComponent', () => {
+describe('EmphaseCardComponent', () => {
   let component: EmphaseCardComponent;
   let fixture: ComponentFixture<EmphaseCardComponent>;
 

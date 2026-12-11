@@ -6,12 +6,13 @@
     "start": "ng serve",
     "build": "ng build",
     "build:development": "ng build --configuration development",
-    "build:staging": "ng build --configuration staging",
     "build:production": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "serve:ssr:portfolio": "node dist/portfolio/server/server.mjs",
-    "lint": "ng lint --fix"
+    "lint": "ng lint",
+    "lint:fix": "ng lint --fix"
   },
   "private": true,
   "dependencies": {
@@ -27,11 +28,10 @@
     "@angular/platform-server": "^18.2.9",
     "@angular/router": "^18.2.9",
     "@angular/ssr": "^18.2.10",
+    "@emailjs/browser": "^4.4.1",
     "animate.css": "^4.1.1",
-    "emailjs-com": "^3.2.0",
     "express": "^4.21.1",
     "lucide-angular": "^0.561.0",
-    "primeng": "^17.18.11",
     "rxjs": "~7.8.0",
     "sweetalert2": "^11.26.3",
     "tslib": "^2.3.0",
@@ -62,13 +62,6 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "prettier": "^3.2.5",
     "prettier-eslint": "^16.3.0",
-    "typescript": "~5.5.4",
-    "web-animations-js": "^2.3.2"
-  },
-  "optionalDependencies": {
-    "@nx/nx-darwin-arm64": "18.0.4",
-    "@nx/nx-darwin-x64": "18.0.4",
-    "@nx/nx-linux-x64-gnu": "18.0.4",
-    "@nx/nx-win32-x64-msvc": "18.0.4"
+    "typescript": "~5.5.4"
   }
 }

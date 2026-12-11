@@ -3,8 +3,8 @@
     <header class="modal-header">
       <div class="title-container">
         <h1 mat-dialog-title>{{ data.title }}</h1>
-        <button mat-dialog-close>
-          <mat-icon>close</mat-icon>
+        <button type="button" mat-dialog-close aria-label="Fechar">
+          <lucide-icon class="close-icon" [img]="closeIcon" />
         </button>
       </div>
     </header>
@@ -22,7 +22,7 @@
         <div class="project-stacks">
           <h3>Stacks utilizadas:</h3>
           <div class="project-stack-technologies">
-            @for (technology of data.technologies; track $index) {
+            @for (technology of data.technologies; track technology.text) {
               <app-custom-text
                 [text]="technology.text"
                 [size]="technology.size"

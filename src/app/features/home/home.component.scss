@@ -48,7 +48,7 @@
   &__tag {
     font-size: $sizeXSmall;
     font-weight: 600;
-    font-family: 'Jetbrains Mono', sans-serif;
+    font-family: var(--font-mono);
     color: $primaryColor;
     letter-spacing: .01rem;
     line-height: 1.2;
@@ -145,7 +145,7 @@
     min-height: 34rem;
     transition: ease-out;
     background-color: $primaryDarkColor;
-    background-image: url('/assets/img/carbon.png');
+    background-image: url('/assets/img/carbon.webp');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: left;
@@ -182,7 +182,7 @@
     &--title {
       font-size: $sizeNormal;
       font-weight: 600;
-      font-family: 'Jetbrains Mono', sans-serif;
+      font-family: var(--font-mono);
       text-transform: uppercase;
       color: $whiteColor;
       margin-bottom: 1rem;

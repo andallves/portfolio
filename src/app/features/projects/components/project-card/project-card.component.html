@@ -2,8 +2,12 @@
   class="card"
   [appCarouselItem]="cardItem"
   [cardActive]="cardActive"
+  role="button"
+  tabindex="0"
+  [attr.aria-label]="'Ver detalhes do projeto ' + cardProject.title"
   (click)="openModalProject('500ms')"
-  (keyup)="openModalProject('500ms')">
+  (keydown.enter)="openModalProject('500ms')"
+  (keydown.space)="$event.preventDefault(); openModalProject('500ms')">
   <div class="card__header">
     <h3 class="card__header--title">{{ cardProject.title }}</h3>
     <p class="card__header--description">{{ cardProject.description }}</p>
@@ -12,7 +16,7 @@
     <div class="stack-buttons">
       @for (
         technology of cardProject.technologies | slice: 0 : 3;
-        track $index
+        track technology.text
       ) {
         <app-custom-text
           [text]="technology.text"

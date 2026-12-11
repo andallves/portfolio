@@ -19,6 +19,11 @@
   z-index: 4;
   background-image: $effectGradientCardColor;
 
+  &:focus-visible {
+    outline: .2rem solid $primaryColor;
+    outline-offset: .4rem;
+  }
+
   &:hover {
     color: $whiteColor;
     background-image: linear-gradient(to right, #323232 0%, rgb(24, 12, 0) 100%);

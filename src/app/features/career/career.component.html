@@ -1,4 +1,4 @@
-<section class="section-career" id="experience" #sectionRef>
+<section class="section-career">
   <app-heading
     headingTitle="Experiências"
     headingTagText="Carreira"
@@ -6,6 +6,6 @@
     [headingIcon]="carrerIcon" />
 
   <div class="section-career__content">
-    <app-career-table [experiences]="experiences"></app-career-table>
+    <app-career-table [experiences]="experiences()"></app-career-table>
   </div>
 </section>
