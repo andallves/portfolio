@@ -1,0 +1,56 @@
+.to-top {
+  position: fixed;
+  right: 32px;
+  bottom: 28px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(8, 22, 30, 0.85);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) scale(0.7);
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.5s var(--ease-spring);
+
+  &:hover {
+    color: var(--accent-light);
+  }
+
+  &--visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  &__track,
+  &__bar {
+    fill: none;
+    stroke-width: 2;
+  }
+
+  &__track {
+    stroke: var(--line-strong);
+  }
+
+  &__bar {
+    stroke: var(--accent);
+    stroke-linecap: round;
+  }
+
+  @media (max-width: 600px) {
+    right: 16px;
+    bottom: 16px;
+  }
+}

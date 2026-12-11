@@ -1,0 +1,61 @@
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div>
+    <h3 class="title-md">Envie uma mensagem</h3>
+    <p class="form__hint">Respondo pelo e-mail que você informar.</p>
+  </div>
+
+  @for (field of fields; track field.name) {
+    <div class="field">
+      <label class="field__label" [for]="'contact-' + field.name">{{
+        field.label
+      }}</label>
+      @if (field.multiline) {
+        <textarea
+          class="field__input"
+          rows="5"
+          [id]="'contact-' + field.name"
+          [formControlName]="field.name"
+          [placeholder]="field.placeholder"
+          [attr.aria-invalid]="errors(field).length > 0"
+          [attr.aria-describedby]="
+            'contact-' + field.name + '-error'
+          "></textarea>
+      } @else {
+        <input
+          class="field__input"
+          [id]="'contact-' + field.name"
+          [type]="field.type"
+          [formControlName]="field.name"
+          [placeholder]="field.placeholder"
+          [attr.autocomplete]="field.autocomplete"
+          [attr.aria-invalid]="errors(field).length > 0"
+          [attr.aria-describedby]="'contact-' + field.name + '-error'" />
+      }
+      <div class="field__errors" [id]="'contact-' + field.name + '-error'">
+        @for (message of errors(field); track message) {
+          <p class="field__error" [innerHTML]="message"></p>
+        }
+      </div>
+    </div>
+  }
+
+  <button
+    type="submit"
+    class="btn btn--primary btn--block form__submit"
+    [disabled]="sending"
+    [attr.aria-busy]="sending">
+    @if (sending) {
+      <span class="form__spinner" aria-hidden="true"></span>
+      Enviando…
+    } @else {
+      Enviar mensagem <app-icon name="send" />
+    }
+  </button>
+</form>
+
+@if (status() === 'sent' || status() === 'error') {
+  <app-send-feedback
+    [status]="status() === 'sent' ? 'sent' : 'error'"
+    (closed)="closeFeedback()"
+    (retried)="submit()" />
+}

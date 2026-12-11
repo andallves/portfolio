@@ -1,0 +1,42 @@
+<ul class="channels">
+  <li class="channel">
+    <app-icon name="mail" [size]="20" class="channel__icon" />
+    <a class="channel__link" [href]="'mailto:' + contact.email">
+      <span class="channel__label">E-mail</span>
+      <span class="channel__value">{{ contact.email }}</span>
+    </a>
+    <button
+      type="button"
+      class="copy"
+      [class.copy--done]="copied()"
+      (click)="copyEmail()">
+      <app-icon [name]="copied() ? 'check' : 'copy'" [size]="16" />
+      {{ copied() ? 'Copiado' : 'Copiar' }}
+    </button>
+    <span class="visually-hidden" aria-live="polite">{{
+      copied() ? 'E-mail copiado' : ''
+    }}</span>
+  </li>
+  <li class="channel">
+    <app-icon name="message" [size]="20" class="channel__icon" />
+    <a
+      class="channel__link"
+      [href]="contact.whatsapp"
+      target="_blank"
+      rel="noopener">
+      <span class="channel__label">WhatsApp</span>
+      <span class="channel__value">{{ contact.phone }}</span>
+    </a>
+  </li>
+  <li class="channel">
+    <app-icon name="linkedin" [size]="20" class="channel__icon" />
+    <a
+      class="channel__link"
+      [href]="contact.linkedin"
+      target="_blank"
+      rel="noopener">
+      <span class="channel__label">LinkedIn</span>
+      <span class="channel__value">{{ contact.linkedinName }}</span>
+    </a>
+  </li>
+</ul>

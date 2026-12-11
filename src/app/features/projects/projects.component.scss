@@ -1,0 +1,64 @@
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 32px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.45s,
+      color 0.45s;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+
+  &__count {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+}
+
+.grid {
+  &__featured {
+    margin-bottom: 24px;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  /* Ao trocar o filtro os cards entram em cascata */
+  &.in-a app-project-card {
+    animation: card-in 0.6s var(--ease-out) var(--card-delay, 0s) both;
+  }
+
+  &.in-b app-project-card {
+    animation: card-in-alt 0.6s var(--ease-out) var(--card-delay, 0s) both;
+  }
+}

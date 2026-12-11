@@ -1,0 +1,88 @@
+<div class="overlay feedback-overlay">
+  <div
+    class="feedback"
+    [class.feedback--error]="!success()"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="feedback-title"
+    aria-describedby="feedback-text">
+    <div class="feedback__icon-wrap">
+      @for (particle of particles(); track $index) {
+        <span
+          class="feedback__particle"
+          [style.background]="particle.color"
+          [style.border-radius]="particle.radius"
+          [style.--dx]="particle.x + 'px'"
+          [style.--dy]="particle.y + 'px'"></span>
+      }
+      <div class="feedback__icon">
+        @if (success()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="draw" d="M20 6 9 17l-5-5" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="draw" d="M18 6 6 18" />
+            <path class="draw draw--late" d="M6 6l12 12" />
+          </svg>
+        }
+      </div>
+    </div>
+
+    @if (success()) {
+      <h2 id="feedback-title" class="feedback__title">Mensagem enviada</h2>
+      <p id="feedback-text" class="feedback__text">
+        Obrigado pelo contato! Vou responder no e-mail que você informou assim
+        que puder.
+      </p>
+      <div class="feedback__actions">
+        <button
+          #primaryButton
+          type="button"
+          class="btn btn--primary btn--block"
+          (click)="close()">
+          Voltar ao portfólio
+        </button>
+        <a
+          class="feedback__link"
+          [href]="contact.github"
+          target="_blank"
+          rel="noopener"
+          >Enquanto isso, ver meu GitHub</a
+        >
+      </div>
+    } @else {
+      <h2 id="feedback-title" class="feedback__title">
+        Não foi possível enviar
+      </h2>
+      <p id="feedback-text" class="feedback__text">
+        Houve uma falha de conexão no envio. O que você escreveu continua no
+        formulário, então é só tentar de novo ou falar comigo por outro canal.
+      </p>
+      <div class="feedback__actions">
+        <button
+          #primaryButton
+          type="button"
+          class="btn btn--primary btn--block"
+          (click)="retry()">
+          Tentar de novo
+        </button>
+        <div class="feedback__channels">
+          <a class="btn" [href]="'mailto:' + contact.email"
+            >Enviar por e-mail</a
+          >
+          <a
+            class="btn"
+            [href]="contact.whatsapp"
+            target="_blank"
+            rel="noopener"
+            >WhatsApp</a
+          >
+        </div>
+        <button type="button" class="feedback__close" (click)="close()">
+          Fechar
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,118 @@
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes spin-angle {
+  to {
+    --ang: 360deg;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+}
+
+/* Duas cópias idênticas: alternar entre elas reinicia a animação. */
+@keyframes card-in-alt {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.9s var(--ease-out) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Revelação ao rolar (classe aplicada pela RevealDirective). */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Título que sobe de dentro de uma máscara. */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.mask-rise {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease-out);
+
+  &.is-visible {
+    transform: none;
+  }
+}
+
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .mask-rise {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
