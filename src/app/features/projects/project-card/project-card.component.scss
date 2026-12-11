@@ -1,0 +1,231 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.4s;
+
+  /* Borda com luz girando no hover */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--ang),
+      transparent 0 65%,
+      var(--accent) 78%,
+      var(--warm) 86%,
+      transparent 94%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-6px);
+    border-color: rgba(150, 205, 218, 0.3);
+
+    &::after {
+      opacity: 1;
+      animation: spin-angle 3s linear infinite;
+    }
+  }
+
+  &__hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin: 10px 10px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--surface-2);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.9s var(--ease-out);
+    }
+  }
+
+  &:hover &__media img {
+    transform: scale(1.05);
+  }
+
+  &__peek {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(44, 198, 212, 0.5);
+    background: rgba(5, 15, 21, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, 140%);
+    transition:
+      transform 0.5s var(--ease-out),
+      opacity 0.3s;
+  }
+
+  &:hover &__peek,
+  &:focus-within &__peek {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 22px 24px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+  }
+
+  &__stack {
+    display: inline-flex;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__context {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  &__links {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    transition:
+      transform 0.4s var(--ease-spring),
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  &:hover &__arrow {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  &__title {
+    margin: 0;
+    @include display(85%, 700);
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  &__summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  &__tags {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* Destaque: imagem grande à esquerda */
+  &--featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+
+    @include below(960px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &--featured &__media {
+    aspect-ratio: auto;
+    min-height: 360px;
+    margin: 12px 0 12px 12px;
+
+    @include below(960px) {
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+      margin: 10px 10px 0;
+    }
+  }
+
+  &--featured &__body {
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+  }
+
+  &--featured &__title {
+    @include display(80%, 800);
+    font-size: clamp(40px, 5vw, 54px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  &--featured &__summary {
+    max-width: 40ch;
+    font-size: 17px;
+  }
+
+  &--featured &__tags {
+    margin-top: 16px;
+    padding-top: 0;
+  }
+}

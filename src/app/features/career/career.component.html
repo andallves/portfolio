@@ -1,0 +1,57 @@
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2 class="title-xl">
+        <span class="mask"
+          ><span class="mask-rise" appReveal>Experiência</span></span
+        >
+      </h2>
+      <p class="section-head__lead reveal" appReveal>
+        Onde trabalhei, o que construí em cada lugar e onde estudo.
+      </p>
+    </header>
+
+    <div class="timeline">
+      <span class="timeline__line" aria-hidden="true"></span>
+      <span class="timeline__fill" aria-hidden="true"></span>
+      <ol class="timeline__list">
+        @for (item of experiences; track item.id) {
+          <li class="entry reveal" appReveal>
+            <span
+              class="entry__dot"
+              [class.entry__dot--highlight]="item.highlight"
+              [class.entry__dot--education]="item.kind === 'education'"
+              aria-hidden="true"></span>
+            <p class="entry__period">{{ item.period }}</p>
+            <div>
+              <h3 class="title-md">{{ item.title }}</h3>
+              <p
+                class="entry__place"
+                [class.entry__place--education]="item.kind === 'education'">
+                {{ item.place }}
+              </p>
+              <p class="entry__text">{{ item.summary }}</p>
+              @if (item.details) {
+                @if (isExpanded(item.id)) {
+                  <p
+                    class="entry__text entry__details"
+                    [id]="item.id + '-more'">
+                    {{ item.details }}
+                  </p>
+                }
+                <button
+                  type="button"
+                  class="text-btn entry__more"
+                  [attr.aria-expanded]="isExpanded(item.id)"
+                  [attr.aria-controls]="item.id + '-more'"
+                  (click)="toggle(item.id)">
+                  {{ isExpanded(item.id) ? 'Ler menos' : 'Ler mais' }}
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

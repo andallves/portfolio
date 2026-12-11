@@ -1,0 +1,25 @@
+@use 'mixins' as *;
+
+.footer {
+  padding: 40px var(--page-x);
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+  }
+
+  &__brand {
+    @include display(80%, 800);
+    font-size: 21px;
+  }
+
+  &__note {
+    flex: 1;
+    color: var(--muted);
+    font-size: 15px;
+  }
+}

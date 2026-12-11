@@ -1,0 +1,186 @@
+@use 'mixins' as *;
+
+.feedback-overlay {
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.feedback {
+  --tone: var(--success);
+  --tone-rgb: 61, 220, 151;
+
+  width: min(480px, 100%);
+  padding: 48px 40px 36px;
+  border-radius: 28px;
+  border: 1px solid rgba(var(--tone-rgb), 0.3);
+  background:
+    radial-gradient(
+      420px circle at 50% 0%,
+      rgba(var(--tone-rgb), 0.14),
+      transparent 60%
+    ),
+    var(--surface);
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  animation: feedback-in 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) both;
+
+  @include below(600px) {
+    padding: 40px 24px 28px;
+  }
+
+  &--error {
+    --tone: var(--warm);
+    --tone-rgb: 255, 138, 61;
+    animation:
+      feedback-in 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) both,
+      shake 0.45s 0.75s both;
+  }
+
+  &__icon-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 28px;
+  }
+
+  &__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--tone);
+    background: rgba(var(--tone-rgb), 0.1);
+    animation: pop 0.6s 0.15s var(--ease-spring) both;
+
+    svg {
+      width: 48px;
+      height: 48px;
+      fill: none;
+      stroke: var(--tone);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__particle {
+    position: absolute;
+    left: 44px;
+    top: 44px;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    animation: burst 1s 0.5s var(--ease-out) both;
+  }
+
+  &__title {
+    margin: 0;
+    @include display(80%, 800);
+    font-size: clamp(30px, 6vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    max-width: 36ch;
+    margin: 14px auto 0;
+    color: var(--text-2);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  &__channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  &__link {
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__close {
+    padding: 10px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+.draw {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.5s 0.45s var(--ease-in-out) forwards;
+
+  &--late {
+    animation-delay: 0.5s;
+  }
+}
+
+@keyframes feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    stroke-dashoffset: 0;
+  }
+}

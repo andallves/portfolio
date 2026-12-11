@@ -1,0 +1,60 @@
+<div class="header">
+  <nav class="nav" aria-label="Seções">
+    <a class="nav__brand" href="#home" (click)="closeMenu()">
+      <img src="assets/logo.png" alt="" width="40" height="40" />
+      <span>Andre Alves</span>
+    </a>
+
+    <div class="nav__links">
+      @for (item of navItems; track item.id) {
+        <a
+          class="nav__link"
+          [class.nav__link--active]="active() === item.id"
+          [attr.aria-current]="active() === item.id ? 'true' : null"
+          [href]="'#' + item.id"
+          >{{ item.label }}</a
+        >
+      }
+    </div>
+
+    <a class="btn btn--small nav__cta" href="#contact">Vamos conversar</a>
+
+    <button
+      type="button"
+      class="icon-btn nav__toggle"
+      aria-controls="mobile-menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      (click)="toggleMenu()">
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+    </button>
+
+    <span
+      class="nav__progress"
+      aria-hidden="true"
+      [style.transform]="'scaleX(' + progress() + ')'"></span>
+  </nav>
+</div>
+
+<div
+  id="mobile-menu"
+  class="sheet"
+  [class.sheet--open]="menuOpen()"
+  [attr.aria-hidden]="!menuOpen()"
+  [attr.inert]="menuOpen() ? null : ''">
+  <ul class="sheet__list">
+    @for (item of mobileItems; track item.id; let i = $index) {
+      <li class="sheet__item">
+        <a
+          class="sheet__link"
+          [class.sheet__link--active]="active() === item.id"
+          [style.--delay]="0.25 + i * 0.06 + 's'"
+          [href]="'#' + item.id"
+          (click)="closeMenu()"
+          >{{ item.label }}</a
+        >
+      </li>
+    }
+  </ul>
+  <p class="sheet__footer">LinkedIn, GitHub e Instagram</p>
+</div>

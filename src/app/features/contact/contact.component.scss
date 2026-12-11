@@ -1,0 +1,31 @@
+@use 'mixins' as *;
+
+.contact {
+  padding-bottom: 160px;
+
+  @include below(600px) {
+    padding-bottom: 100px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
+    align-items: start;
+
+    @include below(960px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 56px;
+    }
+  }
+
+  &__title {
+    max-width: 14ch;
+  }
+
+  &__lead {
+    max-width: 46ch;
+    margin: 24px 0 0;
+    color: var(--text-2);
+  }
+}

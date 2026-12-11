@@ -1,0 +1,14 @@
+<div class="marquee" role="region" aria-label="Tecnologias que uso">
+  @for (row of rows; track $index) {
+    <ul class="marquee__track" [class.marquee__track--reverse]="row.reverse">
+      @for (skill of row.skills; track $index; let i = $index) {
+        <li
+          class="marquee__item"
+          [attr.aria-hidden]="i >= row.skills.length / 2 ? 'true' : null">
+          <img [src]="skill.icon" alt="" width="22" height="22" />
+          {{ skill.name }}
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,218 @@
+@use 'mixins' as *;
+
+.stack {
+  margin: 0;
+  perspective: 1600px;
+
+  &__list {
+    display: grid;
+    grid-template-rows: repeat(4, 84px);
+    margin: 0;
+    padding: 42px 0 50px;
+    list-style: none;
+
+    @include below(600px) {
+      grid-template-rows: repeat(4, 64px);
+      padding: 26px 0 32px;
+    }
+  }
+}
+
+.layer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  align-items: center;
+  outline: none;
+  transition: opacity 0.4s;
+  animation: layer-open 1.3s var(--ease-out) backwards;
+  animation-delay: var(--delay);
+
+  @include below(600px) {
+    grid-template-columns: 170px 1fr;
+  }
+
+  &--dimmed {
+    opacity: 0.35;
+  }
+
+  &__lift {
+    position: relative;
+    height: 100%;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  &--active &__lift {
+    transform: translateY(-14px);
+  }
+
+  &__float {
+    position: absolute;
+    inset: 0;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--float-delay);
+  }
+
+  &__plate {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    margin: -110px 0 0 -110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    justify-items: center;
+    gap: 16px 4px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(44, 198, 212, calc(0.25 + var(--depth) * 0.45));
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(150, 205, 218, 0.07) 0 1px,
+        transparent 1px 20px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(150, 205, 218, 0.07) 0 1px,
+        transparent 1px 20px
+      ),
+      linear-gradient(
+        135deg,
+        rgba(44, 198, 212, calc(var(--depth) * 0.32)),
+        rgba(13, 127, 140, 0.12)
+      ),
+      rgba(8, 22, 30, 0.92);
+    box-shadow:
+      7px 7px 0 rgba(13, 127, 140, calc(0.35 + var(--depth) * 0.3)),
+      16px 16px 30px rgba(0, 0, 0, 0.45);
+    transform: rotateX(60deg) rotateZ(-45deg);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+
+    @include below(600px) {
+      width: 140px;
+      height: 140px;
+      margin: -70px 0 0 -70px;
+      padding: 12px;
+      gap: 6px 2px;
+    }
+  }
+
+  &--active &__plate {
+    border-color: var(--accent-light);
+    box-shadow:
+      7px 7px 0 var(--accent-dark),
+      16px 16px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  &__mark {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--accent-light);
+    opacity: 0.8;
+    white-space: nowrap;
+
+    &--main {
+      grid-column: 1 / -1;
+      font-size: 22px;
+      opacity: 1;
+    }
+
+    @include below(600px) {
+      font-size: 11px;
+
+      &--main {
+        font-size: 14px;
+      }
+    }
+  }
+
+  &__scan {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(111, 227, 238, 0.35),
+        transparent
+      )
+      no-repeat;
+    background-size: 40% 100%;
+    animation: scan 3.6s ease-in-out infinite;
+  }
+
+  &__label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 16px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -48px;
+      top: 15px;
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(150, 205, 218, 0.3));
+    }
+  }
+
+  &__name {
+    @include display(85%, 700);
+    font-size: 21px;
+    transition: color 0.3s;
+
+    @include below(600px) {
+      font-size: 17px;
+    }
+  }
+
+  &--active &__name {
+    color: var(--accent);
+  }
+
+  &__role {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+
+    @include below(600px) {
+      display: none;
+    }
+  }
+}
+
+@keyframes layer-open {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes scan {
+  from {
+    background-position: -60% 0;
+  }
+
+  to {
+    background-position: 160% 0;
+  }
+}

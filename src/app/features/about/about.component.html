@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="container about">
+    <div class="about__photo">
+      <div class="about__frame" aria-hidden="true"></div>
+      <img
+        src="assets/img/profile.jpg"
+        alt="Andre Alves em um jardim"
+        width="440"
+        height="550"
+        loading="lazy" />
+    </div>
+
+    <div>
+      <h2 class="title-xl about__title reveal" appReveal>
+        Curioso por natureza, desenvolvedor por escolha.
+      </h2>
+      <div class="about__text reveal" appReveal>
+        <p>
+          Sou desenvolvedor fullstack e estudo Ciência da Computação no IFCE.
+          Trabalho principalmente com <strong>Angular</strong> e
+          <strong>React</strong> no frontend e com <strong>C# e .NET</strong> no
+          backend, sobre bancos relacionais como
+          <strong>SQL Server, PostgreSQL e MySQL</strong>.
+        </p>
+        <p>
+          Gosto de problemas complexos e de deixar o código fácil de manter:
+          crio e consumo APIs REST, separo leitura e escrita com
+          <strong>CQRS</strong> e organizo o projeto em camadas com
+          <strong>Clean Architecture</strong>. Sigo aprendendo todo dia e busco
+          lugares onde a tecnologia gere impacto de verdade.
+        </p>
+      </div>
+      <dl class="about__facts reveal" appReveal>
+        @for (fact of facts; track fact.label) {
+          <div class="about__fact">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

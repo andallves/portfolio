@@ -1,0 +1,92 @@
+@use 'mixins' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      600px circle at 100% 0%,
+      rgba(44, 198, 212, 0.08),
+      transparent 50%
+    ),
+    var(--surface);
+
+  @include below(600px) {
+    padding: 28px 20px;
+  }
+
+  &__hint {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  &__submit {
+    min-height: 52px;
+    font-size: 17px;
+  }
+
+  &__spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(5, 15, 21, 0.25);
+    border-top-color: var(--on-accent);
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__label {
+    color: var(--text-2);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__input {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: rgba(5, 15, 21, 0.6);
+    color: var(--text);
+    font: 400 17px var(--font-body);
+    resize: vertical;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(44, 198, 212, 0.15);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--warm);
+    }
+  }
+
+  &__errors:empty {
+    display: none;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--warm);
+    font-size: 13px;
+    animation: fade-up 0.4s var(--ease-out) both;
+  }
+}

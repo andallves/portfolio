@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2 class="title-xl">
+        <span class="mask"><span class="mask-rise" appReveal>Stack</span></span>
+      </h2>
+      <p class="section-head__lead reveal" appReveal>
+        O que uso no trabalho de todo dia e o que já levei para projetos.
+      </p>
+    </header>
+
+    <p class="legend">
+      <span class="legend__item"
+        ><span class="legend__dot legend__dot--daily"></span>Uso no dia a
+        dia</span
+      >
+      <span class="legend__item"
+        ><span class="legend__dot"></span>Já usei em projetos</span
+      >
+    </p>
+
+    @for (group of groups; track group.title) {
+      <div class="group reveal" appReveal>
+        <div>
+          <h3 class="title-md">{{ group.title }}</h3>
+          <p class="group__desc">{{ group.description }}</p>
+        </div>
+        <ul class="group__skills">
+          @for (skill of group.skills; track skill.name) {
+            <li class="chip" [class.chip--daily]="skill.daily">
+              <img [src]="skill.icon" alt="" width="22" height="22" />
+              {{ skill.name }}
+              @if (skill.daily) {
+                <span class="visually-hidden">(uso no dia a dia)</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+    <div class="group__end"></div>
+  </div>
+</section>
