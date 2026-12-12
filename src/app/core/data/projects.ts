@@ -33,6 +33,71 @@ export const PROJECTS: Project[] = [
     tech: ['Angular', 'TypeScript', 'C#', '.NET', 'MediatR', 'MySQL', 'JWT'],
   },
   {
+    id: 'quality',
+    title: 'QualityFlux',
+    stack: 'fullstack',
+    context: 'Produto',
+    contextLong:
+      'Projeto pessoal, em desenvolvimento como produto por assinatura',
+    role: 'Desenvolvedor fullstack',
+    image: 'assets/img/quality.webp',
+    site: '',
+    repo: '',
+    privateCode: true,
+    summary:
+      'Sistema de gestão da qualidade (SGQ) para empresas que seguem a ISO 9001, com controle de documentos, auditorias e árvore de processos.',
+    challenge:
+      'Empresas certificadas ou em certificação ISO 9001 precisam manter documentos, auditorias e processos organizados e rastreáveis. A proposta é oferecer isso como software por assinatura, atendendo várias empresas na mesma plataforma.',
+    did: [
+      'Desenvolvo o frontend em Angular e o backend em C#, com PostgreSQL',
+      'Construí o controle de documentos, as auditorias e a árvore de processos',
+      'Implementei a gestão de acessos, em que cada empresa cliente administra os próprios usuários',
+      'Integrei o Amazon S3 para os arquivos e o Amazon SES para o envio de e-mails',
+    ],
+    decisions: [
+      'Arquitetura multiempresa, para atender vários clientes como SaaS',
+      'Infraestrutura na AWS, com ambiente de homologação separado da produção',
+      'Arquivos fora do banco, no S3, para escalar o armazenamento',
+    ],
+    result: '',
+    tags: ['Angular', 'C#', 'PostgreSQL', 'AWS'],
+    tech: [
+      'Angular',
+      'TypeScript',
+      'C#',
+      'PostgreSQL',
+      'Amazon S3',
+      'Amazon SES',
+      'AWS',
+    ],
+  },
+  {
+    id: 'bodega',
+    title: 'Bodega',
+    stack: 'fullstack',
+    context: 'Pessoal',
+    contextLong: 'Projeto pessoal, em desenvolvimento',
+    role: 'Desenvolvedor fullstack',
+    image: 'assets/img/bodega.webp',
+    site: '',
+    repo: '',
+    privateCode: true,
+    summary:
+      'Sistema de gestão para mercadinhos e pequenos mercados, com faturamento de até R$ 500 mil por mês.',
+    challenge:
+      'Mercadinhos e pequenos mercados precisam de um sistema de gestão sob medida para o seu porte, sem a complexidade e o custo dos ERPs feitos para grandes redes.',
+    did: [
+      'Desenvolvo o frontend em Angular',
+      'Desenvolvo o backend em C# com .NET',
+    ],
+    decisions: [
+      'Escopo pensado para o porte do negócio, com faturamento de até R$ 500 mil por mês',
+    ],
+    result: '',
+    tags: ['Angular', 'C#', '.NET'],
+    tech: ['Angular', 'TypeScript', 'C#', '.NET'],
+  },
+  {
     id: 'sistema-de-avisos',
     title: 'Sistema de Avisos',
     stack: 'fullstack',
@@ -108,33 +173,6 @@ export const PROJECTS: Project[] = [
       'SignalR',
       'MySQL',
     ],
-  },
-  {
-    id: 'askae',
-    title: 'ASKAE',
-    stack: 'frontend',
-    context: 'Pessoal',
-    contextLong: 'Projeto pessoal, para a academia onde treinei',
-    role: 'Desenvolvedor frontend',
-    image: img('askae'),
-    site: 'https://projeto-askae.vercel.app/',
-    repo: 'https://github.com/andallves/ProjetoAskae',
-    summary:
-      'Landing page da academia de karatê onde treinei, refeita mobile first em HTML, CSS e JavaScript puros.',
-    challenge:
-      'Foi um dos meus primeiros projetos e tinha ficado sem funcionalidades nem responsividade. Voltei a ele para terminar com o que aprendi desde então.',
-    did: [
-      'Refiz a página com abordagem mobile first',
-      'Mantive HTML, CSS, JavaScript e Bootstrap, sem framework',
-      'Configurei build e deploy para publicar a página',
-    ],
-    decisions: [
-      'JavaScript puro de propósito, para praticar a base da web',
-      'Responsividade pensada desde a menor tela',
-    ],
-    result: '',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
-    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
   },
   {
     id: 'lockerease',

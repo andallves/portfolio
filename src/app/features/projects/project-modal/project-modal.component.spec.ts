@@ -53,9 +53,7 @@ describe('ProjectModalComponent', () => {
       withResult.tech.length
     );
     expect(query('.panel__result').textContent).toContain(withResult.result);
-    expect(query('.panel__note').textContent).toContain(
-      'repositório institucional'
-    );
+    expect(query('.panel__note').textContent).toContain('repositório privado');
   });
 
   it('mostra links para site e código quando existem', () => {

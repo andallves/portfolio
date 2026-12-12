@@ -48,16 +48,16 @@ const FIELDS: FieldConfig[] = [
   },
 ];
 
-export const toEmailParams = (
-  value: ContactValue,
-  date = new Date()
-): EmailParams => ({
+export const toEmailParams = (value: ContactValue): EmailParams => ({
   title: 'Nova Mensagem!',
   recipient: 'Dev - Andre Alves',
   user: value.fullname,
   email: value.email,
   message: value.message,
-  data: date.toLocaleDateString('pt-BR'),
+  data: new Date().toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }),
 });
 
 @Component({
@@ -98,7 +98,9 @@ export class ContactFormComponent {
       await this.emailService.send(toEmailParams(this.form.getRawValue()));
       this.form.reset();
       this.status.set('sent');
-    } catch {
+    } catch (error) {
+      // O EmailJS devolve o motivo em `status` e `text` (ex.: 412, conta desconectada).
+      console.error('Falha ao enviar o e-mail de contato:', error);
       this.status.set('error');
     }
   }

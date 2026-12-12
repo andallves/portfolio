@@ -2,6 +2,20 @@ import { Experience } from '@core/models/experience';
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: 'target-sistemas',
+    kind: 'work',
+    period: 'mar 2026 – atual',
+    title: 'Analista de Sistemas Júnior',
+    place: 'Target Sistemas',
+    summary:
+      'Atuo na evolução e manutenção do sistema da empresa com Centura, Angular e JavaScript: análise e correção de bugs, implementação de melhorias e desenvolvimento de relatórios.',
+    details:
+      'No dia a dia, investigo a causa dos problemas relatados, proponho e' +
+      ' implemento melhorias e resolvo demandas variadas do sistema, do' +
+      ' código em Centura ou C# às telas em Angular.',
+    highlight: true,
+  },
+  {
     id: 'viceri-seidor',
     kind: 'work',
     period: 'jul 2025 – set 2025',

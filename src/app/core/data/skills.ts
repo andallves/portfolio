@@ -37,8 +37,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Dados',
     description: 'Modelagem e consultas em bancos relacionais.',
     skills: [
-      skill('SQL Server', 'sql_server'),
-      skill('PostgreSQL', 'postgres'),
+      skill('SQL Server', 'sql_server', true),
+      skill('PostgreSQL', 'postgres', true),
       skill('MySQL', 'mysql'),
       skill('JSON', 'json'),
     ],
@@ -53,6 +53,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       skill('Docker', 'docker'),
       skill('AWS', 'aws'),
       skill('Jest', 'jest'),
+      skill('Azure DevOps', 'azure_devops'),
     ],
   },
 ];
