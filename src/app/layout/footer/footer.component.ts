@@ -5,10 +5,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `
     <footer class="footer">
       <div class="container footer__inner">
+        <span class="footer__note">© {{ year }} Copyright por</span>
         <span class="footer__brand">Andre Alves</span>
-        <span class="footer__note"
-          >© {{ year }}. Feito com Angular, em Fortaleza.</span
-        >
       </div>
     </footer>
   `,

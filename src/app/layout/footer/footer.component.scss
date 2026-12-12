@@ -9,7 +9,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px 32px;
+    gap: 8px;
   }
 
   &__brand {
@@ -18,7 +18,6 @@
   }
 
   &__note {
-    flex: 1;
     color: var(--muted);
     font-size: 15px;
   }
