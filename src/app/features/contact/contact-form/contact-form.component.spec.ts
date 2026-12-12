@@ -145,11 +145,16 @@ describe('ContactFormComponent', () => {
   });
 
   it('mantém o texto e mostra o erro quando o envio falha', async () => {
+    const log = spyOn(console, 'error');
     emailService.send.and.rejectWith(new Error('offline'));
     fill();
 
     await submit();
 
+    expect(log).toHaveBeenCalledWith(
+      'Falha ao enviar o e-mail de contato:',
+      jasmine.any(Error)
+    );
     expect(component.status()).toBe('error');
     expect(component.form.getRawValue()).toEqual(valid);
     expect(
@@ -158,6 +163,7 @@ describe('ContactFormComponent', () => {
   });
 
   it('tenta de novo pelo retorno de erro', async () => {
+    spyOn(console, 'error');
     emailService.send.and.rejectWith(new Error('offline'));
     fill();
     await submit();
