@@ -1,0 +1,42 @@
+<figure class="stack">
+  <figcaption class="visually-hidden">
+    Como organizo um sistema, da apresentação à infraestrutura.
+  </figcaption>
+  <ul class="stack__list">
+    @for (layer of layers; track layer.name; let i = $index) {
+      <li
+        class="layer"
+        tabindex="0"
+        [class.layer--active]="active() === i"
+        [class.layer--dimmed]="isDimmed(i)"
+        [style.z-index]="10 - i"
+        [style.--from]="openFrom(i)"
+        [style.--delay]="0.55 + i * 0.1 + 's'"
+        [style.--float-delay]="i * 0.45 + 's'"
+        [style.--depth]="depth(i)"
+        (mouseenter)="activate(i)"
+        (mouseleave)="reset()"
+        (focus)="activate(i)"
+        (blur)="reset()">
+        <div class="layer__lift">
+          <div class="layer__float">
+            <div class="layer__plate">
+              <span class="layer__mark layer__mark--main">{{
+                layer.marks[0]
+              }}</span>
+              <span class="layer__mark">{{ layer.marks[1] }}</span>
+              <span class="layer__mark">{{ layer.marks[2] }}</span>
+              @if (i === 0) {
+                <span class="layer__scan" aria-hidden="true"></span>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="layer__label">
+          <span class="layer__name">{{ layer.name }}</span>
+          <span class="layer__role">{{ layer.role }}</span>
+        </div>
+      </li>
+    }
+  </ul>
+</figure>

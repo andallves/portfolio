@@ -1,0 +1,20 @@
+@mixin display($stretch: 80%, $weight: 800) {
+  font-family: var(--font-display);
+  font-stretch: $stretch;
+  font-weight: $weight;
+}
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

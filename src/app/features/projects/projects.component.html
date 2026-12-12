@@ -1,44 +1,64 @@
-<section class="section-project" id="projects" #sectionRef>
-  <div class="header">
-    <app-heading
-      headingTagText="Portfólio"
-      headingTitle="Trabalhos & Projetos"
-      [isHeadingCenter]="true"
-      [headingIcon]="projectIcon" />
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2 class="title-xl">
+        <span class="mask"
+          ><span class="mask-rise" appReveal>Projetos</span></span
+        >
+      </h2>
+      <p class="section-head__lead reveal" appReveal>
+        Sistemas em uso no IFCE, trabalhos freelance e estudos. Abra um projeto
+        para ver o que fiz, a stack e os links.
+      </p>
+    </header>
 
-    <div class="header__buttons">
-      <app-button-default
-        buttonType="button"
-        [buttonIcon]="frontendIcon"
-        buttonText="Frontend"
-        (buttonClick)="filter('frontend')" />
-      <app-button-default
-        buttonType="button"
-        [buttonIcon]="backendIcon"
-        buttonText="Backend"
-        (buttonClick)="filter('backend')" />
-      <app-button-default
-        buttonType="button"
-        [buttonIcon]="fullstackIcon"
-        buttonText="Fullstack"
-        (buttonClick)="filter('fullstack')" />
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      @for (item of filters; track item.key) {
+        <button
+          type="button"
+          class="filters__btn"
+          [class.filters__btn--active]="filter() === item.key"
+          [attr.aria-pressed]="filter() === item.key"
+          (click)="selectFilter(item.key)">
+          {{ item.label }}
+          <span class="filters__count">{{ item.count }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="grid" [class]="gridAnimation()">
+      @if (featured(); as project) {
+        <app-project-card
+          class="grid__featured reveal"
+          appReveal
+          [project]="project"
+          [featured]="true"
+          (opened)="open(0)" />
+      }
+
+      <div class="grid__list">
+        @for (project of rest(); track project.id; let i = $index) {
+          <app-project-card
+            class="reveal"
+            appReveal
+            [style.--delay]="(i % 3) * 0.08 + 's'"
+            [style.--card-delay]="(i + 1) * 0.06 + 's'"
+            [project]="project"
+            (opened)="open(i + 1)" />
+        }
+      </div>
     </div>
   </div>
-  <div class="content">
-    @if (isLoading) {
-      <app-loading />
-    } @else {
-      @if (isFilter) {
-        <app-carousel [cardProject]="filteredProjects" />
-      } @else {
-        <app-carousel [cardProject]="projects" />
-      }
-      <div class="button-container">
-        <app-button-secondary
-          buttonText="Ver todos"
-          buttonType="button"
-          (buttonClick)="seeAllProjects()" />
-      </div>
-    }
-  </div>
 </section>
+
+@if (openProject(); as project) {
+  <app-project-modal
+    [project]="project"
+    [position]="position()"
+    [previousTitle]="previousTitle()"
+    [nextTitle]="nextTitle()"
+    [animation]="modalAnimation()"
+    (closed)="close()"
+    (previousRequested)="move(-1)"
+    (nextRequested)="move(1)" />
+}

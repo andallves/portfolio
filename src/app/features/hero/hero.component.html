@@ -1,0 +1,63 @@
+<section class="hero">
+  <div class="hero__glow hero__glow--accent" aria-hidden="true"></div>
+  <div class="hero__glow hero__glow--warm" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__badge fade-up">
+        <span class="hero__pulse" aria-hidden="true"></span>
+        Aberto a projetos freelance e colaborações
+      </p>
+
+      <h1 class="hero__name">
+        <span class="hero__line"><span class="hero__word">Andre</span></span>
+        <span class="hero__line"
+          ><span class="hero__word hero__word--outline">Alves</span></span
+        >
+      </h1>
+
+      <p class="hero__building fade-up" style="--delay: 0.3s">
+        Construindo com
+        <span class="hero__rotator">
+          @for (tech of technologies; track tech; let i = $index) {
+            <span [style.animation-delay]="i * rotationStep + 's'">{{
+              tech
+            }}</span>
+          }
+        </span>
+      </p>
+
+      <p class="hero__intro fade-up" style="--delay: 0.4s">
+        Desenvolvedor fullstack em Fortaleza. Construo sistemas web com Angular
+        e React na interface e C# com .NET no servidor, organizados em camadas
+        para crescer sem virar bagunça.
+      </p>
+
+      <div class="hero__actions fade-up" style="--delay: 0.52s">
+        <a class="btn btn--primary" href="#projects">
+          Ver projetos <app-icon name="arrow-down" />
+        </a>
+        <a class="btn" [href]="cvUrl" download target="_blank" rel="noopener">
+          Baixar currículo <app-icon name="download" />
+        </a>
+      </div>
+
+      <ul class="hero__social fade-up" style="--delay: 0.64s">
+        @for (link of socialLinks; track link.url) {
+          <li>
+            <a
+              class="icon-btn"
+              [href]="link.url"
+              target="_blank"
+              rel="noopener"
+              [attr.aria-label]="link.label">
+              <app-icon [name]="link.icon" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <app-architecture-stack />
+  </div>
+</section>

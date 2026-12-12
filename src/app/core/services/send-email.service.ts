@@ -1,30 +1,16 @@
 import { Injectable } from '@angular/core';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
-import { environment } from 'src/environments/environment';
-import { EmailParams } from '@shared/intefaces/contact.inteface';
+import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
+import { environment } from '@environments/environment';
+import { EmailParams } from '@core/models/contact';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class SendEmailService {
-  private readonly serviceID = environment.emailServiceID;
-  private readonly templateID = environment.emailTemplateID;
-  private readonly publicKey = environment.emailPublicKey;
-
-  constructor() {
-    emailjs.init(this.publicKey);
-  }
-
-  sendEmail(form: EmailParams): Promise<EmailJSResponseStatus> {
-    const templateParams = {
-      title: form.title,
-      recipient: form.recipient,
-      user: form.user,
-      data: form.data,
-      message: form.message,
-      email: form.email,
-    };
-
-    return emailjs.send(this.serviceID, this.templateID, templateParams);
+  send(params: EmailParams): Promise<EmailJSResponseStatus> {
+    return emailjs.send(
+      environment.emailServiceID,
+      environment.emailTemplateID,
+      { ...params },
+      environment.emailPublicKey
+    );
   }
 }

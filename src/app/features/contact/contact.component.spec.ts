@@ -1,22 +1,16 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { ContactComponent } from 'src/app/features/contact/contact.component';
+import { TestBed } from '@angular/core/testing';
+import { ContactComponent } from './contact.component';
 
 describe('ContactComponent', () => {
-  let component: ContactComponent;
-  let fixture: ComponentFixture<ContactComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ContactComponent],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(ContactComponent);
-    component = fixture.componentInstance;
+  it('reúne o convite, os canais e o formulário', () => {
+    const fixture = TestBed.createComponent(ContactComponent);
     fixture.detectChanges();
-  });
+    const element = fixture.nativeElement as HTMLElement;
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(element.querySelector('h2')?.textContent).toContain(
+      'Vamos conversar'
+    );
+    expect(element.querySelector('app-contact-channels')).not.toBeNull();
+    expect(element.querySelector('app-contact-form')).not.toBeNull();
   });
 });

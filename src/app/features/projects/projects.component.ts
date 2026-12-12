@@ -1,75 +1,87 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Icon } from '@core/models/entities/icon';
-import { CardProject } from '@core/models/entities/card-project';
-import { CustomTextComponent } from '@shared/components/custom-text/custom-text.component';
-import { ButtonDefaultComponent } from '@shared/components/button-default/button-default.component';
-import { HeadingComponent } from '@shared/components/heading/heading.component';
-import { ProjectCardComponent } from 'src/app/features/projects/components/project-card/project-card.component';
-import { CarouselComponent } from 'src/app/features/projects/components/carousel/carousel.component';
-import { ProjectService } from '@core/services/project.service';
-import { ButtonSecondaryComponent } from '@shared/components/button-secondary/button-secondary.component';
-import { LoadingComponent } from '@shared/components/loading/loading.component';
 import {
-  backendIcon,
-  frontendIcon,
-  fullstackIcon,
-  projectIcon,
-} from '@core/data/icons';
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
+import { PROJECTS } from '@core/data/projects';
+import { RevealDirective } from '@core/directives/reveal.directive';
+import { ProjectFilter } from '@core/models/project';
+import { countProjects, filterProjects } from '@core/utils/project-filter';
+import { wrapIndex } from '@core/utils/wrap-index';
+import { ProjectCardComponent } from './project-card/project-card.component';
+import { ProjectModalComponent } from './project-modal/project-modal.component';
+
+type Animation = 'in-a' | 'in-b';
+
+const flip = (animation: Animation): Animation =>
+  animation === 'in-a' ? 'in-b' : 'in-a';
 
 @Component({
   selector: 'app-projects',
-  standalone: true,
-  imports: [
-    CustomTextComponent,
-    ButtonDefaultComponent,
-    ProjectCardComponent,
-    CarouselComponent,
-    HeadingComponent,
-    LoadingComponent,
-    ButtonSecondaryComponent,
-  ],
+  imports: [RevealDirective, ProjectCardComponent, ProjectModalComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProjectsComponent implements OnInit {
-  isFilter = false;
-  isLoading = false;
-  filteredProjects: Array<CardProject> = [];
-  projects: CardProject[] = [];
-  projectIcon: Icon = projectIcon;
-  frontendIcon: Icon = frontendIcon;
-  backendIcon: Icon = backendIcon;
-  fullstackIcon: Icon = fullstackIcon;
+export class ProjectsComponent {
+  readonly filter = signal<ProjectFilter>('all');
+  readonly openIndex = signal<number | null>(null);
+  readonly gridAnimation = signal<Animation | ''>('');
+  readonly modalAnimation = signal<Animation>('in-a');
 
-  private readonly projectService = inject(ProjectService);
+  protected readonly filters = (
+    [
+      ['all', 'Todos'],
+      ['fullstack', 'Fullstack'],
+      ['frontend', 'Frontend'],
+    ] as const
+  ).map(([key, label]) => ({
+    key,
+    label,
+    count: countProjects(PROJECTS, key),
+  }));
 
-  ngOnInit(): void {
-    this.getProjects();
+  readonly shown = computed(() => filterProjects(PROJECTS, this.filter()));
+  readonly featured = computed(() => this.shown()[0]);
+  readonly rest = computed(() => this.shown().slice(1));
+
+  readonly openProject = computed(() => {
+    const index = this.openIndex();
+    return index === null ? null : this.shown()[index];
+  });
+
+  readonly position = computed(
+    () => `${(this.openIndex() ?? 0) + 1} de ${this.shown().length}`
+  );
+
+  readonly previousTitle = computed(() => this.neighbour(-1));
+  readonly nextTitle = computed(() => this.neighbour(1));
+
+  selectFilter(filter: ProjectFilter): void {
+    if (filter === this.filter()) return;
+    this.filter.set(filter);
+    this.gridAnimation.update(current => flip(current || 'in-b'));
   }
 
-  public getProjects(): void {
-    this.isLoading = true;
-    this.projectService.getProjects().subscribe((projects: CardProject[]) => {
-      this.projects = projects;
-      this.isLoading = false;
-    });
+  open(index: number): void {
+    this.openIndex.set(index);
+    this.modalAnimation.update(flip);
   }
 
-  public filter(filterStack: string): void {
-    this.isLoading = true;
-    this.isFilter = true;
-    this.projectService.filteredProjects(filterStack).subscribe(projects => {
-      this.filteredProjects = projects;
-      this.isLoading = false;
-    });
+  close(): void {
+    this.openIndex.set(null);
   }
 
-  public seeAllProjects(): void {
-    this.isLoading = true;
-    this.isFilter = true;
-    this.projectService.getProjects().subscribe(projects => {
-      this.filteredProjects = projects;
-      this.isLoading = false;
-    });
+  move(step: number): void {
+    const index = this.openIndex();
+    if (index === null) return;
+    this.open(wrapIndex(index + step, this.shown().length));
+  }
+
+  private neighbour(step: number): string {
+    const projects = this.shown();
+    const index = wrapIndex((this.openIndex() ?? 0) + step, projects.length);
+    return projects[index].title;
   }
 }

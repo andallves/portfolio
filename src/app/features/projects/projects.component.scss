@@ -1,85 +1,64 @@
-@import "../../../styles/variables";
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 32px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
 
-.section-project {
-  width: 100%;
-  min-width: 36.7rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  animation: fadeInLeft;
-  animation-duration: 2s;
-  transition: all 3s ease-in-out;
-  background-color: $bgDarkColor;
-  padding: 5rem 0;
-
-  @media (min-width: $lteMedium) {
-    gap: 2rem;
-    padding: 12vw 5vw;
-  }
-
-  @media (min-width: $lteLarge) {
-    padding: 10vw 10vw;
-  }
-
-  @media (min-width: $lteHuge) {
-    padding: 8vw 10vw;
-  }
-
-  .header {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  &__btn {
+    display: inline-flex;
     align-items: center;
-    gap: 2rem;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.45s,
+      color 0.45s;
 
-    &__buttons {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      gap: 1.2rem;
+    &:hover {
+      color: var(--text);
+    }
 
-      @media (min-width: 768px) {
-        flex-direction: row;
-        gap: 2rem;
-      }
+    &--active,
+    &--active:hover {
+      background: var(--accent);
+      color: var(--on-accent);
     }
   }
 
-  .content {
-    width: 100%;
-    height: 100%;
-    min-height: 60dvh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  &__count {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+}
 
-    .container-cards {
-      width: 100%;
-      margin: 1rem auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-      animation: bounceInLeft;
-      animation-duration: 2s;
-      transition: all 3s ease-in-out;
+.grid {
+  &__featured {
+    margin-bottom: 24px;
+  }
 
-      @media (min-width: 567px) {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 24px;
+  }
 
-      @media (min-width: 768px) {
-        gap: 2rem 3rem;
-      }
-    }
+  /* Ao trocar o filtro os cards entram em cascata */
+  &.in-a app-project-card {
+    animation: card-in 0.6s var(--ease-out) var(--card-delay, 0s) both;
+  }
 
-    .button-container {
-      width: 100%;
-      display: flex;
-      justify-content: flex-end;
-    }
+  &.in-b app-project-card {
+    animation: card-in-alt 0.6s var(--ease-out) var(--card-delay, 0s) both;
   }
 }

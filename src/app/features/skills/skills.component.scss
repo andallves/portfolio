@@ -1,81 +1,100 @@
-@import "../../../styles/variables";
+@use 'mixins' as *;
 
-.section-technologies {
-  width: 100%;
-  margin: 0 auto;
+.legend {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 5rem;
-  animation: fadeInRight;
-  animation-duration: 2s;
-  transition: var(--transtions-slowest);
-  background-color: $bgDarkColor;
-  padding: 5rem 0;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 13px;
 
-  @media (min-width: 768px) {
-    gap: 6rem;
-    padding: 12vw 10vw;
-  }
-
-  @media (min-width: 978px) {
-    padding: 10vw 10vw;
-  }
-
-  @media (min-width: 1168px) {
-    padding: 8vw 10vw;
-  }
-
-  .technologies-content {
-    display: flex;
-    flex-direction: column;
+  &__item {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 1.2rem;
+    gap: 8px;
+  }
 
-    @media screen and (min-width: 768px) {
-      gap: 2rem;
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(150, 205, 218, 0.4);
+
+    &--daily {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      background: var(--accent);
     }
+  }
+}
 
-    @media screen and (min-width: 991px) {
-      gap: 2.5rem;
+.group {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 48px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+
+  @include below(960px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  &__desc {
+    max-width: 34ch;
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__end {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    transform 0.4s var(--ease-spring),
+    border-color 0.3s;
+
+  img {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.5s var(--ease-spring);
+  }
+
+  &:hover {
+    transform: translateY(-3px) scale(1.04);
+    border-color: var(--accent);
+
+    img {
+      transform: rotate(-12deg) scale(1.15);
     }
+  }
 
-    &__title {
-      text-align: center;
-      font-size: $sizeXSmall;
-      font-weight: 300;
-      color: $whiteColor;
-      text-shadow: .1rem .1rem .2rem rgba(0, 0, 0, 0.4);
-
-      @media screen and (min-width: 768px) {
-        font-size: $sizeSmall;
-      }
-
-      @media screen and (min-width: 991px) {
-        font-size: $sizeNormal;
-      }
-    }
-
-    .technologies-icons {
-      display: grid;
-      grid-template-columns: repeat(5, auto);
-      gap: 2rem;
-      justify-content: center; // centraliza as COLUNAS
-      justify-items: center; // centraliza o conteúdo dentro das células (importante!)
-      align-content: center; // centraliza as LINHAS do grid
-      align-items: center;
-
-      @media screen and (min-width: 768px) {
-        grid-template-columns: repeat(6, auto);
-        gap: 2rem;
-      }
-
-      @media screen and (min-width: 991px) {
-        grid-template-columns: repeat(8, auto);
-        gap: 2.5rem;
-      }
-    }
+  &--daily {
+    border-color: rgba(44, 198, 212, 0.45);
+    background: rgba(44, 198, 212, 0.07);
+    color: var(--text);
   }
 }

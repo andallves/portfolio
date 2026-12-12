@@ -1,0 +1,59 @@
+@let p = project();
+<article class="card" [class.card--featured]="featured()">
+  <button
+    type="button"
+    class="card__hit"
+    [attr.aria-label]="'Ver detalhes do projeto ' + p.title"
+    (click)="open()"></button>
+
+  <div class="card__media">
+    <img [src]="p.image" [alt]="'Tela do projeto ' + p.title" loading="lazy" />
+    <span class="card__peek" aria-hidden="true">{{
+      featured() ? 'Ver detalhes do projeto' : 'Ver detalhes'
+    }}</span>
+  </div>
+
+  <div class="card__body">
+    <div class="card__meta">
+      <span class="card__stack"
+        >{{ stackLabels[p.stack] }}
+        <span class="card__context">{{ p.context }}</span></span
+      >
+      @if (featured()) {
+        <span class="card__links">
+          @if (p.site) {
+            <a
+              class="icon-btn icon-btn--small"
+              [href]="p.site"
+              target="_blank"
+              rel="noopener"
+              aria-label="Abrir o site">
+              <app-icon name="arrow-up-right" />
+            </a>
+          }
+          @if (p.repo) {
+            <a
+              class="icon-btn icon-btn--small"
+              [href]="p.repo"
+              target="_blank"
+              rel="noopener"
+              aria-label="Ver o código">
+              <app-icon name="github" />
+            </a>
+          }
+        </span>
+      } @else {
+        <span class="card__arrow" aria-hidden="true">
+          <app-icon name="arrow-up-right" />
+        </span>
+      }
+    </div>
+    <h3 class="card__title">{{ p.title }}</h3>
+    <p class="card__summary">{{ p.summary }}</p>
+    <ul class="tags card__tags">
+      @for (tag of p.tags; track tag) {
+        <li class="tag">{{ tag }}</li>
+      }
+    </ul>
+  </div>
+</article>

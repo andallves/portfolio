@@ -1,0 +1,144 @@
+@let p = project();
+<div class="overlay modal">
+  <button
+    type="button"
+    class="modal__backdrop"
+    tabindex="-1"
+    aria-label="Fechar"
+    (click)="close()"></button>
+
+  <article
+    class="panel"
+    [class]="animation()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="project-title">
+    <header class="panel__top item">
+      <span class="pill pill--accent">{{ stackLabels[p.stack] }}</span>
+      <span class="pill">{{ p.context }}</span>
+      @if (p.site) {
+        <span class="pill"><span class="pill__live"></span>No ar</span>
+      }
+      <span class="panel__position">{{ position() }}</span>
+      <button
+        #closeButton
+        type="button"
+        class="panel__close"
+        aria-label="Fechar detalhes do projeto"
+        (click)="close()">
+        <app-icon name="close" [size]="20" />
+      </button>
+    </header>
+
+    <div class="panel__intro">
+      <h2 id="project-title" class="panel__title item" style="--i: 1">
+        {{ p.title }}
+      </h2>
+      <p class="panel__summary item" style="--i: 2">{{ p.summary }}</p>
+    </div>
+
+    <div class="panel__image">
+      <img [src]="p.image" [alt]="'Tela do projeto ' + p.title" />
+    </div>
+
+    <div class="panel__content">
+      <div class="panel__main">
+        <section class="item" style="--i: 4">
+          <h3 class="panel__heading">O desafio</h3>
+          <p class="panel__text">{{ p.challenge }}</p>
+        </section>
+
+        <section class="item" style="--i: 5">
+          <h3 class="panel__heading">O que eu fiz</h3>
+          <ul class="checklist">
+            @for (item of p.did; track $index) {
+              <li>
+                <app-icon name="check" [size]="20" class="checklist__icon" />
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="item" style="--i: 6">
+          <h3 class="panel__heading">Decisões técnicas</h3>
+          <ul class="checklist">
+            @for (item of p.decisions; track $index) {
+              <li>
+                <app-icon
+                  name="layers"
+                  [size]="20"
+                  class="checklist__icon checklist__icon--warm" />
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        @if (p.result) {
+          <section class="panel__result item" style="--i: 7">
+            <h3>Resultado</h3>
+            <p>{{ p.result }}</p>
+          </section>
+        }
+      </div>
+
+      <aside class="panel__aside item" style="--i: 3">
+        <div>
+          <p class="panel__label">Meu papel</p>
+          <p class="panel__value">{{ p.role }}</p>
+        </div>
+        <div>
+          <p class="panel__label">Contexto</p>
+          <p class="panel__value">{{ p.contextLong }}</p>
+        </div>
+        <div>
+          <p class="panel__label">Stack</p>
+          <ul class="tags">
+            @for (tech of p.tech; track $index) {
+              <li class="tag">{{ tech }}</li>
+            }
+          </ul>
+        </div>
+        <div class="panel__actions">
+          @if (p.site) {
+            <a
+              class="btn btn--primary"
+              [href]="p.site"
+              target="_blank"
+              rel="noopener">
+              Abrir site <app-icon name="arrow-up-right" />
+            </a>
+          }
+          @if (p.repo) {
+            <a class="btn" [href]="p.repo" target="_blank" rel="noopener">
+              Ver código no GitHub
+            </a>
+          }
+          @if (p.privateCode) {
+            <p class="panel__note">
+              Código em repositório privado, não público.
+            </p>
+          }
+        </div>
+      </aside>
+    </div>
+
+    <nav class="panel__nav" aria-label="Outros projetos">
+      <button type="button" class="nav-btn" (click)="previous()">
+        <app-icon name="arrow-left" [size]="20" class="nav-btn__icon" />
+        <span class="nav-btn__text">
+          <span class="nav-btn__label">Projeto anterior</span>
+          <span class="nav-btn__title">{{ previousTitle() }}</span>
+        </span>
+      </button>
+      <button type="button" class="nav-btn nav-btn--next" (click)="next()">
+        <span class="nav-btn__text">
+          <span class="nav-btn__label">Próximo projeto</span>
+          <span class="nav-btn__title">{{ nextTitle() }}</span>
+        </span>
+        <app-icon name="arrow-right" [size]="20" class="nav-btn__icon" />
+      </button>
+    </nav>
+  </article>
+</div>

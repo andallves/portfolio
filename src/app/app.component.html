@@ -1,10 +1,13 @@
-<main class="main-layout">
-  <app-menu [sectionsToObserve]="sectionsToObserve" />
-  <app-home id="home" #sectionRef />
-  <app-about-me id="about" #sectionRef />
-  <app-projects id="projects" #sectionRef />
-  <app-skills id="skills" #sectionRef />
-  <app-career id="career" #sectionRef />
-  <app-contact id="contact" #sectionRef />
-  <app-footer />
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<app-header />
+<main id="main">
+  <app-hero id="home" />
+  <app-tech-marquee />
+  <app-about id="about" />
+  <app-projects id="projects" />
+  <app-skills id="skills" />
+  <app-career id="career" />
+  <app-contact id="contact" />
 </main>
+<app-footer />
+<app-back-to-top />
