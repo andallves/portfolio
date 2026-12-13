@@ -39,6 +39,7 @@ export const EXPERIENCES: Experience[] = [
       'Contribuí na criação, evolução e manutenção de sistemas usados por diferentes setores do IFCE, com Angular, C#, MySQL e arquitetura limpa, do front-end até as APIs e regras de negócio.',
     details:
       'Participei da análise de requisitos, de novas funcionalidades, correção de bugs e melhorias contínuas, propondo soluções mais escaláveis com Clean Code, SOLID, CQRS e padrões de projeto.',
+    highlight: true,
   },
   {
     id: 'ifce',
