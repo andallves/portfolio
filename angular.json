@@ -18,6 +18,7 @@
           "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/portfolio",
+            "baseHref": "/portfolio/",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
@@ -43,7 +44,10 @@
             },
             "security": {
               "allowedHosts": [
-                "localhost"
+                "localhost",
+                "andrealves.dev.br",
+                "www.andrealves.dev.br",
+                "*.vercel.app"
               ]
             }
           },
