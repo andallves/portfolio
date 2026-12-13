@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/portfolio/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/portfolio/:path*", "destination": "/:path*" }
+  ]
+}
